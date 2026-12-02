@@ -38,13 +38,15 @@ assets/img/           images
   | `apple-ii.jpg` | 05 Simplicity |
   | `bauhaus.jpg` | 05 Simplicity |
 
-- **Image credits:** edit the `data-credit` (and `data-title`) attribute on each `<figure>`. Figure numbers are generated automatically.
+- **Image credits:** edit the `data-credit` (and `data-title`) attribute on each `<figure>`. Figure numbers and the Image Credits list in Works Cited are generated from these automatically.
 - **Headline line breaks:** use `<br>` inside any element marked `data-split`. Each line animates in separately.
 - **Colours, fonts and spacing:** change the variables in `:root` at the top of `style.css`.
 
 ## Before submitting
 
 - Replace `[Your name]` in the hero and footer.
+- Add page numbers to the in-text citations (search for `quoted in Isaacson`).
+- Check the Works Cited editions and publishers against your copies.
 - Section 06 (Conclusion) is a draft built only from the plan's own claims. Rewrite it in your own words.
 
 ## Fonts
