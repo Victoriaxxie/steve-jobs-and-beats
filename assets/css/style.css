@@ -224,39 +224,51 @@ figure img, .ph {
 .hero__meta { padding-bottom: clamp(32px, 4vw, 56px); }
 .hero__meta .label:first-child { grid-column: 1 / 7; }
 .hero__meta-right { grid-column: 7 / 13; justify-self: end; text-align: right; }
-.hero .display { padding-bottom: clamp(40px, 5vw, 72px); position: relative; z-index: 2; }
-
-/* Portrait merged with the headline: multiply drops its white ground into
-   the paper colour, a soft mask dissolves the cut-off edge at the bottom,
-   and the headline's first line runs across it. */
-.hero__stage { position: relative; }
+/* Hero: headline and copy on the left, portrait in the right-centre columns.
+   The first headline line runs onto the portrait's white edge. */
+.hero__main {
+  row-gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+  padding-bottom: clamp(80px, 10vw, 160px);
+}
+.hero__title {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  padding-inline: 0;
+  margin-left: -.04em;
+  margin-top: clamp(24px, 5vw, 88px);
+  font-size: clamp(60px, 11.6vw, 200px);
+}
 .hero__portrait {
-  position: absolute;
-  right: var(--gutter);
-  mix-blend-mode: multiply;   /* on the figure itself so it blends with the page, not inside its own layer */
-  top: clamp(-90px, -5vw, -40px);
-  width: clamp(240px, 27vw, 460px);
-  aspect-ratio: 251 / 397;
-  overflow: visible;
+  grid-column: 7 / 11;
+  grid-row: 1 / 3;
+  aspect-ratio: 753 / 1191;
+  mix-blend-mode: multiply;   /* on the figure, so it blends with the page */
 }
 .hero__portrait img {
   height: 100%;
   object-fit: cover;
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
 }
-.hero__portrait .figcap { position: absolute; left: 0; top: 100%; }
-
-.hero__intro { row-gap: 24px; padding-bottom: clamp(56px, 7vw, 112px); }
-.hero__subtitle {
+.hero__copy {
   grid-column: 1 / 6;
+  grid-row: 2;
+  align-self: start;
+  display: grid;
+  gap: 24px;
+  max-width: 34em;
+  position: relative;
+  z-index: 2;
+}
+.hero__subtitle {
   font-weight: 600;
-  font-size: clamp(24px, 2.6vw, 42px);
+  font-size: clamp(24px, 2.4vw, 38px);
   line-height: 1;
   letter-spacing: -.035em;
 }
-.hero__intro { position: relative; z-index: 2; }
-.hero__intro .lede { grid-column: 6 / 9; }
 .hero__figure { margin: 0 var(--gutter); aspect-ratio: 16 / 7; }
 .hero__figure .ph { min-height: 0; }
 
@@ -454,11 +466,11 @@ figure img, .ph {
   .triptych__col { grid-column: 1 / 13; }
   .triptych__word { margin: 16px 0; }
 
-  .hero__subtitle, .hero__intro .lede { grid-column: 1 / 13; }
-  .hero__intro .lede { grid-column: 3 / 13; }
   .hero__figure { aspect-ratio: 4 / 5; }
-  .hero__portrait { width: 42vw; top: -24px; }
-  .hero .display { padding-top: 34vw; }
+  .hero__portrait { grid-column: 4 / 13; grid-row: 1; }
+  .hero__title { grid-row: 2; margin-top: -22vw; }
+  .hero__copy { grid-column: 1 / 13; grid-row: 3; }
+  .hero__main { grid-template-rows: auto; }
 
   .toc__row .label { grid-column: 1 / 3; }
   .toc__title { grid-column: 3 / 13; }
@@ -472,7 +484,7 @@ figure img, .ph {
   :root { --gutter: 16px; }
   .hero__meta .label:first-child, .hero__meta-right { grid-column: 1 / 13; justify-self: start; text-align: left; }
   .hero__meta { row-gap: 8px; }
-  .sec-head__lede, .hero__intro .lede { grid-column: 1 / 13; }
+  .sec-head__lede { grid-column: 1 / 13; }
   .row__img--portrait, .row__img--small, .row__img--right { grid-column: 1 / 13; }
   .credits li { grid-template-columns: 1fr; gap: 4px; }
   .footer__base .label:first-child, .footer__base .label:last-child { grid-column: 1 / 13; justify-self: start; }
