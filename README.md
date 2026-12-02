@@ -30,13 +30,14 @@ assets/img/           images
 
   | File | Section |
   |---|---|
-  | `jobs-portrait.png` | Cover (supplied) |
-  | `reed-college.jpg` | 01 Rebellion |
-  | `bohemian.jpg` | 01 Rebellion |
-  | `meditation.jpg` | 02 Zen |
-  | `think-different-posters.jpg` | 03 Think Different (supplied) |
-  | `apple-ii.jpg` | 05 Simplicity |
-  | `bauhaus.jpg` | 05 Simplicity |
+  | `jobs-portrait.png` | Cover |
+  | `jobs-1972.jpg` | 01 Rebellion |
+  | `jobs-2007-red-shawl.jpg` | 01 Rebellion |
+  | `jobs-2007.jpg` | 02 Zen |
+  | `think-different-posters.jpg` | 03 Think Different |
+  | `jobs-1984-macintosh.jpg` | 04 Simplicity |
+  | `jobs-2008-macbook-air.jpg` | 04 Simplicity |
+  | `jobs-2010.jpg` | 04 Simplicity |
 
 - **Image credits:** edit the `data-credit` (and `data-title`) attribute on each `<figure>`. Figure numbers and the Image Credits list in Works Cited are generated from these automatically.
 - **Headline line breaks:** use `<br>` inside any element marked `data-split`. Each line animates in separately.
