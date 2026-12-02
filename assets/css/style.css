@@ -483,6 +483,59 @@ figure img, .ph {
 .conclusion__text { grid-column: 3 / 12; }
 .display--end { padding-inline: var(--gutter); }
 
+
+/* ---------- Essay flow helpers ---------- */
+.intro__grid { row-gap: 32px; align-items: start; }
+.intro__text { grid-column: 3 / 12; display: grid; gap: 1.2em; }
+.intro__text .body--lg { max-width: 36em; }
+
+/* lead-in sentence that introduces a pull quote */
+.pull__lead { grid-column: 3 / 10; color: var(--muted); }
+
+/* analysis that follows a quotation */
+.after { row-gap: clamp(40px, 5vw, 72px); padding-bottom: var(--row-pad); }
+.after__text { grid-column: 3 / 9; }
+.after__coda {
+  grid-column: 3 / 11;
+  font-weight: 600;
+  font-size: clamp(26px, 3vw, 48px);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+/* paragraph and the quotation it introduces, side by side */
+.pair { padding-top: var(--row-pad); row-gap: 28px; align-items: start; }
+.pair + .after { padding-top: var(--row-pad); }
+.pair__text { grid-column: 3 / 7; }
+.pair__quote { grid-column: 8 / 13; }
+.pair__quote--wide { grid-column: 3 / 12; }
+.pair__quote footer { color: var(--muted); }
+.quote-xl {
+  font-weight: 600;
+  font-size: clamp(30px, 4.4vw, 72px);
+  line-height: .98;
+  letter-spacing: -.045em;
+  margin-bottom: 28px;
+  text-indent: -.4em;
+}
+.quote-lg-block { margin-bottom: 36px; }
+.quote-lg-block footer { color: var(--muted); }
+
+.statement--plain {
+  font-weight: 600;
+  font-size: clamp(30px, 4.4vw, 72px);
+  line-height: .98;
+  letter-spacing: -.045em;
+  padding-block: var(--row-pad);
+  text-wrap: balance;
+}
+.crazy__lead { grid-column: 3 / 13; color: var(--muted); margin-bottom: 40px; }
+.crazy .row__label { grid-row: 1 / 3; }
+.crazy__text { grid-row: 2; }
+.conclusion__final { padding-block: 0; }
+.row .conclusion__text { grid-column: 3 / 12; }
+
 /* ---------- Works cited ---------- */
 .cited, .credits { grid-column: 3 / 12; counter-reset: c; }
 .cited li {
@@ -564,6 +617,7 @@ figure img, .ph {
   .row__text, .row__text--wide, .row__text--narrow, .row--flip .row__text, .row__aside,
   .compare__intro, .compare__col:nth-of-type(1), .compare__col:nth-of-type(2),
   .pull__text, .pull__cite, .crazy__text, .statement, .posters, .conclusion__text,
+  .intro__text, .pull__lead, .after__text, .after__coda, .pair__text, .pair__quote, .pair__quote--wide, .crazy__lead, .row .conclusion__text,
   .cited, .credits, .year__text { grid-column: 1 / 13; }
 
   .row__img--portrait { grid-column: 1 / 10; }
@@ -595,6 +649,10 @@ figure img, .ph {
   .hero__bar { grid-column: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero__bar a { border-left: 0; border-bottom: 1px solid var(--ink); padding: 16px var(--gutter); }
   .hero__bar a:nth-child(odd) { border-right: 1px solid var(--ink); }
+}
+
+@media (max-width: 900px) {
+  .crazy .row__label, .crazy__text { grid-row: auto; }
 }
 
 @media (max-width: 560px) {
