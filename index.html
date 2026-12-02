@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Spline+Sans+Mono:wght@400;500&display=swap">
 
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -61,36 +61,51 @@
 
 <main>
 
-<!-- ============ SECTION 01 — HERO ============ -->
-<section class="section section--light hero" id="top">
-  <div class="grid hero__meta">
-    <p class="label">(01) — An essay in five parts</p>
-    <p class="label hero__meta-right">University English — Final Project<br>[Your name] · 2026</p>
-  </div>
+<!-- ============ SECTION 01 — HERO (cover) ============ -->
+<section class="hero" id="top">
+  <!-- Left rail: masthead + chapter marker -->
+  <aside class="hero__rail" aria-hidden="true">
+    <p class="hero__mast">From<br>Beat<br>to<br>Byte</p>
+    <p class="label hero__chapter">Chapter 01</p>
+  </aside>
 
-  <div class="grid hero__main">
-    <h1 class="display hero__title" data-split>From Beat<br>to Byte</h1>
-    <!-- Portrait: its white ground blends into the page; the headline's first line crosses its edge -->
+  <div class="hero__body">
+    <div class="hero__top">
+      <p class="label hero__tag">Chapter 01</p>
+      <p class="label hero__tag-right">University English — Final Project<br>[Your name] · 2026</p>
+    </div>
+
+    <!-- Portrait over flat paper blocks; its white ground blends into the page -->
+    <div class="hero__collage" aria-hidden="true">
+      <span class="hero__paper hero__paper--a"></span>
+      <span class="hero__paper hero__paper--b"></span>
+    </div>
     <figure class="hero__portrait reveal" data-title="Steve Jobs" data-credit="Photograph by Albert Watson for Fortune, used on the cover of Walter Isaacson, Steve Jobs (Simon &amp; Schuster, 2011).">
       <img src="assets/img/jobs-portrait.jpg" alt="Black-and-white portrait of Steve Jobs, hand at his chin" data-ph="Portrait of Steve Jobs">
     </figure>
+
+    <h1 class="hero__title" data-split>From <em>Beat</em><br>to Byte</h1>
+
     <div class="hero__copy">
-      <p class="hero__subtitle fade">Steve Jobs and the Beat Generation</p>
+      <p class="hero__subtitle fade">Steve Jobs and the<br>Beat Generation</p>
       <p class="lede fade">How the Beat culture influenced Steve Jobs and Apple — from rebellion and Zen Buddhism to the Think Different campaign and the essence of simplicity.</p>
+    </div>
+
+    <div class="hero__cta fade">
+      <a class="hero__explore label" href="#rebellion">Explore</a>
+      <a class="hero__enter" href="#rebellion">Enter story →</a>
     </div>
   </div>
 
-  <figure data-title="Hero image" class="hero__figure reveal" data-credit="Image to be supplied.">
-    <img src="assets/img/hero.jpg" alt="Archival black-and-white photograph" data-ph="Archival B&amp;W photograph — e.g. Steve Jobs in the 1970s, or Beat Generation writers">
-    <figcaption class="label figcap"><span class="fig-no"></span> Main text: Walter Isaacson, <i>Steve Jobs</i> (2011)</figcaption>
-  </figure>
-
-  <ol class="toc" aria-label="Contents">
-    <li><a href="#rebellion" class="toc__row"><span class="label">02</span><span class="toc__title">The Art of Rebellion</span><span class="toc__desc">Jobs’ nonconformity and unconventional lifestyle</span></a></li>
-    <li><a href="#zen" class="toc__row"><span class="label">03</span><span class="toc__title">Empty Mind, Open Mind</span><span class="toc__desc">Zen Buddhism</span></a></li>
-    <li><a href="#think-different" class="toc__row"><span class="label">04</span><span class="toc__title">Think Different</span><span class="toc__desc">Apple’s rebellious creative identity</span></a></li>
-    <li><a href="#simplicity" class="toc__row"><span class="label">05</span><span class="toc__title">The Essence of Simplicity</span><span class="toc__desc">Zen, Bauhaus and Apple’s minimalist product design</span></a></li>
-  </ol>
+  <!-- Chapter bar -->
+  <nav class="hero__bar" aria-label="Chapters">
+    <a href="#rebellion"><span class="label">02</span>Rebellion</a>
+    <a href="#zen"><span class="label">03</span>Zen</a>
+    <a href="#think-different"><span class="label">04</span>Think Different</a>
+    <a href="#simplicity"><span class="label">05</span>Simplicity</a>
+    <a href="#conclusion"><span class="label">06</span>Legacy</a>
+    <a href="#works-cited"><span class="label">07</span>Sources</a>
+  </nav>
 </section>
 
 <!-- ============ SECTION 02 — THE ART OF REBELLION ============ -->

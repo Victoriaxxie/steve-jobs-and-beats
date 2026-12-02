@@ -93,6 +93,14 @@
     document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
   }
 
+  /* Hide the desktop top nav while the cover (which has its own chapter bar) is on screen */
+  var cover = document.getElementById('top');
+  if (cover && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      document.body.classList.toggle('hero-in', e[0].isIntersecting);
+    }, { threshold: 0.35 }).observe(cover);
+  }
+
   /* ---------- 6. Mobile index menu ---------- */
   var toggle = document.querySelector('.nav__toggle');
   var menu = document.getElementById('menu');
