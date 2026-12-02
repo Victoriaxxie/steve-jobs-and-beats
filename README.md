@@ -1,6 +1,6 @@
 # From Beat to Byte
 
-**Steve Jobs and the Cultural Afterlife of the Beat Generation**: a single-page editorial website for a university English final project.
+**Steve Jobs and the Beat Generation**: a single-page editorial website for a university English final project.
 
 Plain HTML, CSS and vanilla JavaScript. No build step and no dependencies.
 
