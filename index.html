@@ -26,7 +26,7 @@
     doesn't exist yet, a labelled placeholder is shown automatically.
     To add a photo, save it under the filename shown on the placeholder.
   - Figure credits: edit the data-credit="" attribute on each <figure>.
-    Figure numbers and the Image Credits list are generated from these.
+    Figure numbers are generated automatically.
   - Headline line breaks: use <br> inside elements marked data-split.
   ===================================================================
 -->
@@ -42,7 +42,6 @@
     <a href="#think-different"><span>04</span> Think Different</a>
     <a href="#simplicity"><span>05</span> Simplicity</a>
     <a href="#conclusion"><span>06</span> Legacy</a>
-    <a href="#works-cited"><span>07</span> Sources</a>
   </nav>
   <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Index</button>
 </header>
@@ -55,7 +54,6 @@
     <li><a href="#think-different"><span>04</span>Think Different</a></li>
     <li><a href="#simplicity"><span>05</span>The Essence of Simplicity</a></li>
     <li><a href="#conclusion"><span>06</span>Conclusion</a></li>
-    <li><a href="#works-cited"><span>07</span>Works Cited</a></li>
   </ol>
 </div>
 
@@ -86,7 +84,6 @@
     <li><a href="#think-different" class="toc__row"><span class="label">04</span><span class="toc__title">Think Different</span><span class="toc__desc">Apple’s rebellious creative identity</span></a></li>
     <li><a href="#simplicity" class="toc__row"><span class="label">05</span><span class="toc__title">The Essence of Simplicity</span><span class="toc__desc">Zen, Bauhaus and Apple’s minimalist product design</span></a></li>
     <li><a href="#conclusion" class="toc__row"><span class="label">06</span><span class="toc__title">Conclusion</span><span class="toc__desc">The cultural legacy of the Beat Generation</span></a></li>
-    <li><a href="#works-cited" class="toc__row"><span class="label">07</span><span class="toc__title">Works Cited</span><span class="toc__desc">Sources and image credits</span></a></li>
   </ol>
 </section>
 
@@ -338,35 +335,6 @@
   </div>
 
   <p class="display display--end" data-split>From Beat<br>to Byte.</p>
-</section>
-
-<!-- ============ SECTION 07 — WORKS CITED ============ -->
-<!-- TODO before submitting: check editions/publishers against your copies
-     and add page numbers to in-text citations (MLA 9). -->
-<section class="section section--light" id="works-cited">
-  <div class="grid sec-head">
-    <h2 class="h2" data-split>Works<br>Cited</h2>
-    <p class="label sec-head__label">(07) — Sources</p>
-  </div>
-
-  <hr class="rule">
-
-  <div class="grid row">
-    <p class="label row__label">A — Works cited</p>
-    <ol class="cited">
-      <li class="fade">Apple Computer, Inc. “Think Different.” Advertising campaign, 1997.</li>
-      <li class="fade">Isaacson, Walter. <i>Steve Jobs</i>. Simon &amp; Schuster, 2011.</li>
-      <li class="fade">Suzuki, Shunryu. <i>Zen Mind, Beginner’s Mind</i>. Weatherhill, 1970.</li>
-    </ol>
-  </div>
-
-  <hr class="rule">
-
-  <div class="grid row">
-    <p class="label row__label">B — Image credits</p>
-    <!-- Filled automatically from each figure's data-credit attribute -->
-    <ol class="credits" id="credits"></ol>
-  </div>
 </section>
 
 </main>
