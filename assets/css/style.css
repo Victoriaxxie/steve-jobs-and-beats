@@ -224,7 +224,29 @@ figure img, .ph {
 .hero__meta { padding-bottom: clamp(32px, 4vw, 56px); }
 .hero__meta .label:first-child { grid-column: 1 / 7; }
 .hero__meta-right { grid-column: 7 / 13; justify-self: end; text-align: right; }
-.hero .display { padding-bottom: clamp(40px, 5vw, 72px); }
+.hero .display { padding-bottom: clamp(40px, 5vw, 72px); position: relative; z-index: 2; }
+
+/* Portrait merged with the headline: multiply drops its white ground into
+   the paper colour, a soft mask dissolves the cut-off edge at the bottom,
+   and the headline's first line runs across it. */
+.hero__stage { position: relative; }
+.hero__portrait {
+  position: absolute;
+  right: var(--gutter);
+  mix-blend-mode: multiply;   /* on the figure itself so it blends with the page, not inside its own layer */
+  top: clamp(-90px, -5vw, -40px);
+  width: clamp(240px, 27vw, 460px);
+  aspect-ratio: 251 / 397;
+  overflow: visible;
+}
+.hero__portrait img {
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+.hero__portrait .figcap { position: absolute; left: 0; top: 100%; }
+
 .hero__intro { row-gap: 24px; padding-bottom: clamp(56px, 7vw, 112px); }
 .hero__subtitle {
   grid-column: 1 / 6;
@@ -233,7 +255,8 @@ figure img, .ph {
   line-height: 1;
   letter-spacing: -.035em;
 }
-.hero__intro .lede { grid-column: 7 / 11; }
+.hero__intro { position: relative; z-index: 2; }
+.hero__intro .lede { grid-column: 6 / 9; }
 .hero__figure { margin: 0 var(--gutter); aspect-ratio: 16 / 7; }
 .hero__figure .ph { min-height: 0; }
 
@@ -434,6 +457,8 @@ figure img, .ph {
   .hero__subtitle, .hero__intro .lede { grid-column: 1 / 13; }
   .hero__intro .lede { grid-column: 3 / 13; }
   .hero__figure { aspect-ratio: 4 / 5; }
+  .hero__portrait { width: 42vw; top: -24px; }
+  .hero .display { padding-top: 34vw; }
 
   .toc__row .label { grid-column: 1 / 3; }
   .toc__title { grid-column: 3 / 13; }
