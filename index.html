@@ -117,12 +117,13 @@
 <!--
   ===================================================================
   ARTICLE LAYOUT
-  Each section is a run of "passages" on the same 12-column grid:
-    .passage               text only: reading column centred on the page
-    .passage--fig-right    prose 60 : photograph 40
-    .passage--fig-left     photograph 40 : prose 60
+  Every section shares one centred container (--container in style.css).
+  Each section is a run of "passages":
+    .passage               text only: one centred reading column
+    .passage--fig-right    text 60 : photograph 40
+    .passage--fig-left     photograph 40 : text 60
   Other pieces:
-    figure.plate           full-width photograph between passages
+    figure.plate           larger photograph between passages
     blockquote.q           quotation, same type as the body, indented
   The small mono label at the head of each passage marks the subsection.
   ===================================================================
@@ -130,16 +131,12 @@
 
 <!-- ============ INTRODUCTION ============ -->
 <section class="section section--light article" id="introduction">
-  <div class="grid passage passage--fig-right">
+  <div class="grid passage">
     <div class="prose">
       <p class="label passage__label">Introduction</p>
       <p class="fade">The Beat Generation and Apple might seem worlds apart. One challenged the materialism of postwar American society; the other built a commercial empire out of objects people desired, eventually becoming the most valued company in the 21st century. Yet somewhere in between, exists a thin line that connects the emergence of American counterculture with the technological revolution of Silicon Valley.</p>
       <p class="fade">Walter Isaacson’s biography of Steve Jobs offers an intriguing perspective on this connection. Jobs’ rebellious nature, his unique lifestyle, and his fascination in Zen Buddhism reveal striking resemblance with the values associated with the Beats. What began as a search for personal and spiritual freedom eventually found expression in the creative identity and minimalist aesthetics of Apple.</p>
     </div>
-    <figure class="passage__fig fig--square reveal" data-title="Jack Kerouac, c. 1956" data-credit="Photograph by Tom Palumbo, c. 1956. CC BY-SA 2.0, via Wikimedia Commons.">
-      <img src="assets/img/kerouac-1956.jpg" alt="Jack Kerouac, author of On the Road, photographed around 1956" data-ph="Jack Kerouac, c. 1956">
-      <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Jack Kerouac, c. 1956</span></figcaption>
-    </figure>
   </div>
 </section>
 
@@ -152,7 +149,7 @@
   <hr class="rule">
 
   <div class="grid passage passage--fig-left">
-    <figure class="passage__fig fig--portrait reveal" data-title="Steve Jobs, 1972" data-credit="Homestead High School yearbook photograph, 1972. Public domain, via Wikimedia Commons.">
+    <figure class="passage__fig reveal" data-title="Steve Jobs, 1972" data-credit="Homestead High School yearbook photograph, 1972. Public domain, via Wikimedia Commons.">
       <img src="assets/img/jobs-1972.jpg" alt="Steve Jobs as a teenager with long hair and a bow tie, 1972 yearbook portrait" data-ph="Steve Jobs, 1972">
       <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Steve Jobs in his final year of high school, 1972</span></figcaption>
     </figure>
@@ -198,7 +195,7 @@
       <p class="fade">The Beats had already explored Buddhism as an alternative to dominant Western values, finding in it new ways of understanding consciousness, experience and material attachment. For Jobs, this spiritual tradition would become something more than an intellectual curiosity.</p>
       <p class="fade">At Reed College, Jobs and his friend Daniel Kottke developed a shared interest in Zen Buddhism. They established a meditation room in an attic and immersed themselves in Buddhist literature. Among their readings were Shunryu Suzuki’s <i>Zen Mind, Beginner’s Mind</i> and Chögyam Trungpa’s <i>Cutting Through Spiritual Materialism</i>.</p>
     </div>
-    <figure class="passage__fig fig--portrait reveal" data-title="Shunryu Suzuki, 1969" data-credit="Photograph by Tim Buckley, Lynn Good or Robert Boni, Zen Mountain Center, 1969. Public domain, via Wikimedia Commons.">
+    <figure class="passage__fig reveal" data-title="Shunryu Suzuki, 1969" data-credit="Photograph by Tim Buckley, Lynn Good or Robert Boni, Zen Mountain Center, 1969. Public domain, via Wikimedia Commons.">
       <img src="assets/img/suzuki-1969.jpg" alt="Shunryu Suzuki, author of Zen Mind, Beginner’s Mind, at Zen Mountain Center in 1969" data-ph="Shunryu Suzuki, 1969">
       <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Shunryu Suzuki at Zen Mountain Center, 1969</span></figcaption>
     </figure>
@@ -222,7 +219,7 @@
   </div>
 
   <div class="grid passage passage--fig-left">
-    <figure class="passage__fig fig--land reveal" data-title="Rock garden, Ryōan-ji, Kyoto" data-credit="Photograph by Bjørn Christian Tørrissen, 2018. CC BY-SA 4.0, via Wikimedia Commons.">
+    <figure class="passage__fig reveal" data-title="Rock garden, Ryōan-ji, Kyoto" data-credit="Photograph by Bjørn Christian Tørrissen, 2018. CC BY-SA 4.0, via Wikimedia Commons.">
       <img src="assets/img/ryoanji-garden.jpg" alt="Raked gravel and moss-ringed stones in the Zen rock garden of Ryōan-ji temple, Kyoto" data-ph="Zen rock garden, Ryōan-ji">
       <figcaption class="figcap"><span class="label"><span class="fig-no"></span> The Zen rock garden at Ryōan-ji, Kyoto, 2018</span></figcaption>
     </figure>
@@ -302,7 +299,7 @@
   <hr class="rule">
 
   <div class="grid passage passage--fig-left">
-    <figure class="passage__fig fig--land reveal" data-title="Apple II, 1977" data-credit="Photograph by The wub, Computer History Museum, 2023. CC BY-SA 4.0, via Wikimedia Commons.">
+    <figure class="passage__fig reveal" data-title="Apple II, 1977" data-credit="Photograph by The wub, Computer History Museum, 2023. CC BY-SA 4.0, via Wikimedia Commons.">
       <img src="assets/img/apple-ii.jpg" alt="An Apple II computer from 1977 with its beige moulded case and keyboard" data-ph="Apple II, 1977">
       <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Apple II (1977), Computer History Museum</span></figcaption>
     </figure>
@@ -328,13 +325,17 @@
       </blockquote>
       <p class="fade">Technology did not necessarily have to look intimidating or complicated. It could possess an aesthetic appeal of its own, and its sophistication could be communicated through simplicity rather than visual complexity.</p>
     </div>
-    <figure class="passage__fig fig--portrait reveal" data-title="Steve Jobs with the Macintosh, 1984" data-credit="Photograph by Bernard Gotfryd, January 1984. Library of Congress; public domain, via Wikimedia Commons.">
+    <figure class="passage__fig reveal" data-title="Steve Jobs with the Macintosh, 1984" data-credit="Photograph by Bernard Gotfryd, January 1984. Library of Congress; public domain, via Wikimedia Commons.">
       <img src="assets/img/jobs-1984-macintosh.jpg" alt="Steve Jobs leaning behind a Macintosh computer, January 1984" data-ph="Steve Jobs with the Macintosh, 1984">
       <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Steve Jobs with the Macintosh, January 1984</span></figcaption>
     </figure>
   </div>
 
-  <div class="grid passage">
+  <div class="grid passage passage--fig-left">
+    <figure class="passage__fig passage__fig--end reveal" data-title="iPod, 2004" data-credit="Photograph by pvera (Flickr), 30 November 2004. CC BY 2.0, via Wikimedia Commons.">
+      <img src="assets/img/ipod-2004.jpg" alt="An early white iPod with its round control wheel" data-ph="iPod, 2004">
+      <figcaption class="figcap"><span class="label"><span class="fig-no"></span> An early iPod, photographed in 2004</span></figcaption>
+    </figure>
     <div class="prose">
       <p class="label passage__label">C — Zen</p>
       <p class="fade">Bauhaus, however, was not the only tradition that informed Jobs’ appreciation of minimalism. His engagement with Zen Buddhism provided a philosophical counterpart to his interest in modernist design.</p>
@@ -344,15 +345,6 @@
         <footer class="label q__cite">Shunryu Suzuki</footer>
       </blockquote>
       <p class="fade">Suzuki was concerned with the mind, not industrial design. Nevertheless, the passage suggests a principle that resonates with Apple’s approach to simplicity: the deliberate removal of unnecessary elements in order to reveal what is essential.</p>
-    </div>
-  </div>
-
-  <div class="grid passage passage--fig-left">
-    <figure class="passage__fig fig--square reveal" data-title="iPod, 2004" data-credit="Photograph by pvera (Flickr), 30 November 2004. CC BY 2.0, via Wikimedia Commons.">
-      <img src="assets/img/ipod-2004.jpg" alt="An early white iPod with its round control wheel" data-ph="iPod, 2004">
-      <figcaption class="figcap"><span class="label"><span class="fig-no"></span> An early iPod, photographed in 2004</span></figcaption>
-    </figure>
-    <div class="prose">
       <p class="fade">An object such as the iPod illustrates how this philosophy might be expressed through technology. Despite the complexity of its internal engineering, its external appearance is remarkably restrained. Its simplicity does not suggest an absence of sophistication; rather, sophistication lies partly in the ability to conceal unnecessary complexity from the user.</p>
       <p class="fade">Where the Bauhaus tradition offered Jobs a visual and functional language, Zen offered a philosophical appreciation of clarity, focus and simplicity. In Apple’s products, these two traditions could coexist.</p>
     </div>
@@ -367,23 +359,18 @@
   </div>
   <hr class="rule">
 
-  <div class="grid passage">
+  <div class="grid passage passage--fig-right">
     <div class="prose">
       <p class="label passage__label">A — What survived</p>
       <p class="fade">What remains of the Beat Generation in the products and philosophy of Apple?</p>
       <p class="fade">Certainly, the Beats did not invent the personal computer, nor can Apple’s industrial design be attributed entirely to their influence. What survived was something less tangible: an attitude towards conformity, a fascination with alternative ways of understanding the world, and a conviction that individual creativity could challenge established conventions.</p>
       <p class="fade">Through Jobs, these values found a new cultural expression. Spiritual exploration became associated with creative intuition. Nonconformity became a principle of technological innovation. The philosophical appreciation of simplicity acquired a physical form in the design of consumer electronics.</p>
-    </div>
-  </div>
-
-  <div class="grid passage passage--fig-right">
-    <div class="prose">
-      <p class="label passage__label">B — Everyday life</p>
+      <p class="label passage__label passage__label--inline">B — Everyday life</p>
       <p class="fade">Perhaps the greatest achievement of this rebellious spirit lies in its ability to transform everyday life. From the Macintosh to the iPhone, Apple challenged assumptions about what technology could be and what people could do with it. Today, many of us can hardly imagine a day without our iphone and Macbook. What once appeared to be the unconventional ambitions of a college dropout has become an integral part of modern life. For Jobs, the significance of creativity lay not merely in its commercial rewards, but in its capacity to leave something meaningful in the world.</p>
       <p class="fade">And in this sense, Apple’s achievements might be understood as a triumph of the Beat. Rebellion was no longer simply a means of escaping the conventions of society; it became a means of transforming society itself.</p>
       <p class="fade">The journey from Beat to Byte is, ultimately, a story of how rebellion became innovation—and how innovation changed the way we live.</p>
     </div>
-    <figure class="passage__fig fig--portrait reveal" data-title="Steve Jobs, 2010" data-credit="Photograph by Matthew Yohe, June 2010. CC BY-SA 3.0, via Wikimedia Commons.">
+    <figure class="passage__fig reveal" data-title="Steve Jobs, 2010" data-credit="Photograph by Matthew Yohe, June 2010. CC BY-SA 3.0, via Wikimedia Commons.">
       <img src="assets/img/jobs-2010.jpg" alt="Steve Jobs smiling and holding up an iPhone, 2010" data-ph="Steve Jobs, 2010">
       <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Steve Jobs holding an iPhone, June 2010</span></figcaption>
     </figure>

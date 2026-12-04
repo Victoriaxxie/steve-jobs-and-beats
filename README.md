@@ -31,7 +31,6 @@ assets/img/           images
   | File | Section |
   |---|---|
   | `jobs-portrait.png` | Cover |
-  | `kerouac-1956.jpg` | Introduction |
   | `jobs-1972.jpg` | 01 Rebellion |
   | `reed-college-snow.jpg` | 01 Rebellion (full width) |
   | `suzuki-1969.jpg` | 02 Zen |
@@ -43,7 +42,7 @@ assets/img/           images
   | `ipod-2004.jpg` | 04 Simplicity |
   | `jobs-2010.jpg` | 05 Legacy |
 
-- **Layout:** each section is a run of passages. Use `passage` for text only (centred reading column), `passage passage--fig-right` or `passage passage--fig-left` for prose beside a photograph (60:40), and `figure.plate` for a full-width photograph between passages. Quotations use `blockquote.q`.
+- **Layout:** every section shares one centred container (`--container` in `style.css`). Each section is a run of passages: `passage` for text only (centred reading column), `passage passage--fig-right` or `passage passage--fig-left` for text beside a photograph (60:40), and `figure.plate` for a larger photograph between passages. Photographs keep their natural proportions. Quotations use `blockquote.q`.
 - **Image credits:** edit the `data-credit` (and `data-title`) attribute on each `<figure>`. Figure numbers, the credit line under each caption and the Image Credits list in Works Cited are generated from these automatically.
 - **Headline line breaks:** use `<br>` inside any element marked `data-split`. Each line animates in separately.
 - **Colours, fonts and spacing:** change the variables in `:root` at the top of `style.css`.

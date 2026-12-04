@@ -391,30 +391,61 @@ figure img, .ph {
 }
 
 /* =====================================================================
-   Article: three passage layouts on one 12-column grid
-   .passage               text only — reading column centred (cols 4–9)
-   .passage--fig-right    prose 60 : photograph 40  (cols 2–7 | 8–11)
-   .passage--fig-left     photograph 40 : prose 60  (cols 2–5 | 6–11)
+   Article: one centred editorial container for every section
+   --container   outer width shared by headings, rules, passages, photos
+   .passage               text only — one centred reading column
+   .passage--fig-right    text 60 : photograph 40, centred as one unit
+   .passage--fig-left     photograph 40 : text 60, centred as one unit
    ===================================================================== */
+:root {
+  --container: 1320px;
+  --body-size: clamp(17px, calc(14.5px + .22vw), 21px);
+  --measure: 36em;                       /* ~65–75 characters */
+  --comp-gap: clamp(40px, 5vw, 80px);    /* space between text and photo */
+}
+
+/* everything inside a section lines up on the same outer margins */
+.article > .sec-head,
+.article > .passage,
+.article > .plate,
+.article > .display--end,
+#works-cited > .grid { max-width: var(--container); margin-inline: auto; }
+.article > .rule,
+#works-cited > .rule { margin-inline: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
 .article > .rule { margin-bottom: clamp(48px, 6vw, 88px); }
 
-.passage { row-gap: 24px; align-items: start; max-width: 1760px; margin-inline: auto; }
+.passage {
+  font-size: var(--body-size);
+  grid-template-columns: minmax(0, var(--measure));
+  justify-content: center;
+  column-gap: var(--comp-gap);
+  row-gap: 24px;
+  align-items: start;
+}
 .passage + .passage,
 .passage + .plate,
-.plate + .passage { margin-top: clamp(72px, 9vw, 136px); }
+.plate + .passage { margin-top: clamp(64px, 7vw, 112px); }
 
-/* subsection marker: mono label at the head of the reading column */
+/* photo compositions: 60:40, filling the container */
+.passage--fig-right { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); justify-content: stretch; }
+.passage--fig-left  { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); justify-content: stretch; }
+.passage--fig-right .prose { grid-column: 1; grid-row: 1; }
+.passage--fig-right .passage__fig { grid-column: 2; grid-row: 1; }
+.passage--fig-left .passage__fig { grid-column: 1; grid-row: 1; }
+.passage--fig-left .prose { grid-column: 2; grid-row: 1; }
+
+/* the reading column */
+.prose { min-width: 0; max-width: 38em; }
+.passage:not(.passage--fig-right):not(.passage--fig-left) .prose { max-width: none; }
+
+/* subsection marker: mono label at the head of its passage */
 .passage__label { color: var(--muted); margin-bottom: 1.8em; }
-
-/* the reading column: ~65–72 characters per line */
-.prose { grid-column: 4 / 10; justify-self: center; width: 100%; max-width: 36em; min-width: 0; }
-.passage--fig-right .prose { grid-column: 2 / 8; grid-row: 1; justify-self: end; }
-.passage--fig-left .prose { grid-column: 6 / 12; grid-row: 1; justify-self: start; }
+.prose .passage__label--inline { margin-top: 3.2em; }
 
 /* one style for every body paragraph and every quotation */
 .prose p:not(.label), .q p {
   font-weight: 400;
-  font-size: clamp(17px, calc(14.5px + .22vw), 21px);
+  font-size: var(--body-size);
   line-height: 1.62;
   letter-spacing: -.003em;
 }
@@ -428,17 +459,16 @@ figure img, .ph {
 .prose .q p:last-of-type { margin-bottom: 0; }
 .q__cite { display: block; margin-top: 1em; color: var(--muted); }
 
-/* photograph beside the prose (stays in view while the passage scrolls) */
-.passage__fig { position: sticky; top: 84px; grid-row: 1; }
-.passage--fig-right .passage__fig { grid-column: 8 / 12; margin-left: clamp(16px, 3vw, 56px); }
-.passage--fig-left .passage__fig { grid-column: 2 / 6; margin-right: clamp(16px, 3vw, 56px); }
-.fig--portrait img, .fig--portrait .ph { aspect-ratio: 4 / 5; }
-.fig--square img, .fig--square .ph { aspect-ratio: 1; }
-.fig--land img, .fig--land .ph { aspect-ratio: 4 / 3; }
+/* photograph beside the text: natural proportions, stays in view while the passage scrolls */
+.passage__fig { position: sticky; top: 84px; padding-top: .3em; }
+.passage__fig img { height: auto; max-height: 82vh; object-fit: contain; object-position: 0 0; }
+.passage__fig .ph { aspect-ratio: 4 / 5; }
+/* photo that illustrates the end of its passage sits beside that paragraph */
+.passage__fig--end { position: static; align-self: end; }
 
-/* full-width photograph between passages */
-.plate { padding-inline: var(--gutter); }
-.plate img, .plate .ph { aspect-ratio: 21 / 9; max-height: 78vh; }
+/* larger photograph between passages: narrower than the container, centred */
+.article > .plate { max-width: 1040px; padding-inline: var(--gutter); }
+.plate img, .plate .ph { aspect-ratio: 3 / 2; }
 
 .display--end { padding-inline: var(--gutter); margin-top: clamp(96px, 12vw, 200px); }
 
@@ -520,11 +550,15 @@ figure img, .ph {
   .sec-head__label { grid-column: 1 / 13; grid-row: 1; justify-self: start; text-align: left; padding-top: 0; margin-bottom: 20px; }
 
   .row__label, .cited, .credits { grid-column: 1 / 13; }
-  .prose, .passage--fig-right .prose, .passage--fig-left .prose { grid-column: 1 / 13; grid-row: auto; justify-self: start; max-width: 38em; }
-  .passage__fig, .passage--fig-right .passage__fig, .passage--fig-left .passage__fig { position: relative; top: auto; grid-row: auto; grid-column: 1 / 9; margin: 0; }
+  .passage, .passage--fig-right, .passage--fig-left { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+  .passage--fig-right .prose, .passage--fig-left .prose,
+  .passage--fig-right .passage__fig, .passage--fig-left .passage__fig { grid-column: 1; grid-row: auto; }
+  .prose, .passage:not(.passage--fig-right):not(.passage--fig-left) .prose { max-width: 38em; }
+  .passage__fig { position: static; align-self: start; max-width: 520px; padding-top: 0; }
   .passage--fig-right .passage__fig { margin-top: 16px; }
-  .passage .fig--land, .passage__fig:not([class*="fig--"]) { grid-column: 1 / 13; }
-  .plate img, .plate .ph { aspect-ratio: 3 / 2; }
+  .passage--fig-left .passage__fig { margin-bottom: 16px; }
+  .passage__fig img { max-height: none; }
+  .passage__fig--end { order: 2; margin-top: 16px; }
 
   .footer__grid > div:nth-child(1), .footer__grid > div:nth-child(2) { grid-column: span 6; }
   .footer__nav { grid-column: 1 / 13; justify-content: flex-start; }
@@ -546,7 +580,6 @@ figure img, .ph {
 
 @media (max-width: 560px) {
   :root { --gutter: 16px; }
-  .passage__fig, .passage--fig-right .passage__fig, .passage--fig-left .passage__fig { grid-column: 1 / 13; }
   .q { padding-left: 1.1em; }
   .credits li { grid-template-columns: 1fr; gap: 4px; }
   .footer__base .label:first-child, .footer__base .label:last-child { grid-column: 1 / 13; justify-self: start; }
