@@ -36,6 +36,13 @@
     var n = 'Fig. ' + (i + 1);
     var no = fig.querySelector('.fig-no');
     if (no) no.textContent = n + ' —';
+    var cap = fig.querySelector('figcaption');
+    if (cap && !cap.querySelector('.figcap__credit')) {
+      var cr = document.createElement('span');
+      cr.className = 'figcap__credit';
+      cr.textContent = fig.dataset.credit;
+      cap.appendChild(cr);
+    }
     if (credits) {
       var li = document.createElement('li');
       var lab = document.createElement('span');

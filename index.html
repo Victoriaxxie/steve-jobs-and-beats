@@ -114,334 +114,281 @@
   </nav>
 </section>
 
+<!--
+  ===================================================================
+  ARTICLE LAYOUT
+  Each section is a run of "passages". A passage holds continuous prose
+  (.prose) and, optionally, one photograph:
+    .passage               text only, reading column on the left
+    .passage--fig-right    prose left, photograph right
+    .passage--fig-left     photograph left, prose right
+  Other pieces:
+    figure.plate           full-width photograph between passages
+    figure.inset           small photograph floated beside a paragraph
+    blockquote.q           quotation, same type as the body, indented
+  The small mono label at the start of each passage marks the subsection.
+  ===================================================================
+-->
+
 <!-- ============ INTRODUCTION ============ -->
-<section class="section section--light intro" id="introduction">
-  <div class="grid intro__grid">
-    <p class="label row__label">Introduction</p>
-    <div class="intro__text">
-      <p class="body body--xl fade">The Beat Generation and Apple might seem unlikely companions. One challenged the materialism of postwar American society; the other built a commercial empire out of objects people desired and is the most valued company in the 21st century. Yet somewhere between the emergence of American counterculture and the technological revolution of Silicon Valley, the distance between these two worlds began to narrow.</p>
-      <p class="body body--lg fade">Walter Isaacson’s biography of Steve Jobs offers an interesting perspective on this cultural transformation. Jobs’ rejection of conventional education, his bohemian lifestyle, and his fascination with Zen Buddhism reveal striking parallels with the values associated with the Beats. What began as a search for personal and spiritual freedom would eventually find expression in the creative identity and minimalist aesthetics of Apple.</p>
+<section class="section section--light article" id="introduction">
+  <div class="grid passage passage--fig-right">
+    <p class="label passage__label">Introduction</p>
+    <div class="prose">
+      <p class="fade">The Beat Generation and Apple might seem worlds apart. One challenged the materialism of postwar American society; the other built a commercial empire out of objects people desired, eventually becoming the most valued company in the 21st century. Yet somewhere in between, exists a thin line that connects the emergence of American counterculture with the technological revolution of Silicon Valley.</p>
+      <p class="fade">Walter Isaacson’s biography of Steve Jobs offers an intriguing perspective on this connection. Jobs’ rebellious nature, his unique lifestyle, and his fascination in Zen Buddhism reveal striking resemblance with the values associated with the Beats. What began as a search for personal and spiritual freedom eventually found expression in the creative identity and minimalist aesthetics of Apple.</p>
     </div>
+    <figure class="passage__fig fig--square reveal" data-title="Jack Kerouac, c. 1956" data-credit="Photograph by Tom Palumbo, c. 1956. CC BY-SA 2.0, via Wikimedia Commons.">
+      <img src="assets/img/kerouac-1956.jpg" alt="Jack Kerouac, author of On the Road, photographed around 1956" data-ph="Jack Kerouac, c. 1956">
+      <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Jack Kerouac, c. 1956</span></figcaption>
+    </figure>
   </div>
 </section>
 
 <!-- ============ SECTION 01 — THE ART OF REBELLION ============ -->
-<section class="section section--light" id="rebellion">
+<section class="section section--light article" id="rebellion">
   <div class="grid sec-head">
     <h2 class="h2" data-split>The Art<br>of Rebellion</h2>
     <p class="label sec-head__label">(01) — Rebellion</p>
-    <p class="lede sec-head__lede fade">The Beats movement is a movement of Rebellion. It was fascinated by those who lived outside the boundaries of conventional American society, who are not afraid of rules and are determined to build their own rules. There was something creatively liberating about refusing to become the person society expected one to be. A similar attitude can be found in the young Steve Jobs.</p>
+  </div>
+  <hr class="rule">
+
+  <div class="grid passage passage--fig-left">
+    <figure class="passage__fig fig--portrait reveal" data-title="Steve Jobs, 1972" data-credit="Homestead High School yearbook photograph, 1972. Public domain, via Wikimedia Commons.">
+      <img src="assets/img/jobs-1972.jpg" alt="Steve Jobs as a teenager with long hair and a bow tie, 1972 yearbook portrait" data-ph="Steve Jobs, 1972">
+      <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Steve Jobs in his final year of high school, 1972</span></figcaption>
+    </figure>
+    <div class="prose">
+      <p class="label passage__label">A — The young rebel</p>
+      <p class="fade">The Beats movement is a movement of Rebellion. It was fascinated by those who lived outside the boundaries of conventional American society, who are not afraid of rules and are determined to build their own rules. There was something creatively liberating about refusing to become the person society expected one to be. A similar attitude can be found in the young Steve Jobs.</p>
+      <p class="fade">When deciding where to attend university, Jobs turned down prestigious universities including Stanford, and insisted on going to Reed College, an institution known for its free-spirited hippie culture. Yet even within this relatively unconventional environment, Jobs found himself unwilling to follow an established path. He gradually stopped attending the classes he was assigned and attended those that genuinely interested him instead.</p>
+      <p class="fade">His eventual decision to drop out was not necessarily a rejection of learning, but a rejection of the prescribed ways in which learning was supposed to take place. To him, education should be an experience directed by curiosity rather than institutional requirements. In this respect, Jobs’ intellectual exploration echoed the Beat fascination with self-discovery and experiential freedom.</p>
+    </div>
   </div>
 
-  <hr class="rule">
+  <figure class="plate reveal" data-title="Eliot Hall, Reed College, 2007" data-credit="Photograph by Makaristos, 11 January 2007. Public domain, via Wikimedia Commons.">
+    <img src="assets/img/reed-college-snow.jpg" alt="Eliot Hall, the brick main building of Reed College in Portland, Oregon, under snow" data-ph="Reed College, Portland">
+    <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Eliot Hall, Reed College, Portland, Oregon, in snow, 2007</span></figcaption>
+  </figure>
 
-  <article class="grid row">
-    <p class="label row__label">A — Reed College</p>
-    <figure data-title="Steve Jobs, 1972" class="row__img row__img--portrait reveal" data-credit="Homestead High School yearbook photograph, 1972. Public domain, via Wikimedia Commons.">
-      <img src="assets/img/jobs-1972.jpg" alt="Steve Jobs as a teenager with long hair and a bow tie, 1972 yearbook portrait" data-ph="Steve Jobs, 1972">
-      <figcaption class="label figcap"><span class="fig-no"></span> Steve Jobs, 1972</figcaption>
-    </figure>
-    <div class="row__text">
-      <h3 class="h3 fade">Learning by curiosity</h3>
-      <p class="body fade">When deciding where to attend university, Jobs turned down prestigious universities including Stanford, and insisted on going to Reed College, an institution known for its free-spirited hippie culture. Yet even within this relatively unconventional environment, Jobs found himself unwilling to follow an established path. He gradually stopped attending the classes he was assigned and attended those that genuinely interested him instead.</p>
-      <p class="body fade">His eventual decision to drop out was not necessarily a rejection of learning, but a rejection of the prescribed ways in which learning was supposed to take place. To him, education should be an experience directed by curiosity rather than institutional requirements. In this respect, Jobs’ intellectual exploration echoed the Beat fascination with self-discovery and experiential freedom.</p>
+  <div class="grid passage">
+    <p class="label passage__label">B — Beyond the classroom</p>
+    <div class="prose">
+      <p class="fade">Jobs’ rebellious nature extended well beyond the classroom. He experimented with restrictive diets, practised prolonged fasting and walked barefoot, wearing sandals even when it snowed. He also experimented with psychedelic drugs, believing that they offered access to a different understanding of consciousness.</p>
+      <p class="fade">Reflecting on his experience with LSD, Jobs remarked:</p>
+      <blockquote class="q fade">
+        <p>“It reinforced my sense of what was important — creating great things instead of making money, putting things back into the stream of history and of human consciousness as much as I could.”</p>
+        <footer class="label q__cite">Steve Jobs, quoted in Isaacson</footer>
+      </blockquote>
+      <p class="fade">What emerged from these experiences was not merely a desire to live differently, but a different understanding of success itself. Like the Beats, who challenged the materialistic values of American society, Jobs came to see creativity as an ambition that extended beyond financial achievement.</p>
     </div>
-  </article>
-
-  <hr class="rule">
-
-  <article class="grid row row--flip">
-    <p class="label row__label">B — Bohemia</p>
-    <div class="row__text">
-      <h3 class="h3 fade">Beyond the classroom</h3>
-      <p class="body fade">Jobs’ nonconformity extended well beyond the classroom. He experimented with restrictive diets, practised prolonged fasting and walked barefoot, wearing sandals even when it snowed. He also experimented with psychedelic drugs, believing that they offered access to a different understanding of consciousness.</p>
-      <p class="body fade">These eccentricities are interesting not simply because they distinguish Jobs from the ordinary American college student, but because they reveal his willingness to question established assumptions about how one ought to live.</p>
-    </div>
-    <figure data-title="Steve Jobs, 2007" class="row__img row__img--small reveal" data-credit="Photograph by Steve Jurvetson, 2007. CC BY 2.0, via Wikimedia Commons.">
-      <img src="assets/img/jobs-2007-red-shawl.jpg" alt="Steve Jobs wearing a scarf, 2007" data-ph="Steve Jobs, 2007">
-      <figcaption class="label figcap"><span class="fig-no"></span> Steve Jobs, 2007</figcaption>
-    </figure>
-  </article>
-
-  <blockquote class="pull grid">
-    <p class="lede pull__lead fade">Reflecting on his experience with LSD, Jobs remarked:</p>
-    <p class="pull__text fade">“It reinforced my sense of what was important — creating great things instead of making money, putting things back into stream of history and of human consciousness as much as I could.”</p>
-    <footer class="label pull__cite">— Steve Jobs, quoted in Isaacson</footer>
-  </blockquote>
-
-  <div class="grid after">
-    <p class="body body--lg after__text fade">The distinction between creating and earning is particularly significant. Like the Beats, Jobs found something intellectually and spiritually compelling in experiences that could not easily be measured in material terms. Creativity, at least in his understanding of it, was an ambition that extended beyond financial achievement.</p>
-    <p class="after__coda fade">The irony, of course, is that this young man who questioned the importance of money would eventually become one of the most recognisable figures in American capitalism.</p>
   </div>
 </section>
 
 <!-- ============ SECTION 02 — EMPTY MIND, OPEN MIND (dark) ============ -->
-<section class="section section--dark" id="zen">
+<section class="section section--dark article" id="zen">
   <div class="grid sec-head">
     <h2 class="h2" data-split>Empty Mind,<br>Open Mind</h2>
     <p class="label sec-head__label">(02) — Zen Buddhism</p>
-    <p class="lede sec-head__lede fade">Among the many interests Jobs shared with the American counterculture, perhaps the most enduring was his fascination with Eastern spirituality.</p>
   </div>
-
   <hr class="rule">
 
-  <article class="grid row">
-    <p class="label row__label">A — The attic</p>
-    <div class="row__text row__text--wide">
-      <p class="body body--lg fade">The Beats had already explored Buddhism as an alternative to dominant Western values, finding in it new ways of understanding consciousness, experience and material attachment. For Jobs, this spiritual tradition would become something more than an intellectual curiosity.</p>
-      <p class="body body--lg fade">At Reed College, Jobs and his friend Daniel Kottke developed a shared interest in Zen Buddhism. They established a meditation room in an attic and immersed themselves in Buddhist literature.</p>
-      <ul class="books">
-        <li class="fade"><span class="tag">Among their readings</span></li>
-        <li class="fade"><span class="tag tag--solid">Zen Mind, Beginner’s Mind</span> Shunryu Suzuki</li>
-        <li class="fade"><span class="tag tag--solid">Cutting Through Spiritual Materialism</span> Chögyam Trungpa</li>
-      </ul>
+  <div class="grid passage passage--fig-right">
+    <p class="label passage__label">A — The attic</p>
+    <div class="prose">
+      <p class="fade">Among the many interests Jobs shared with the American counterculture, perhaps the most enduring was his fascination with Eastern spirituality.</p>
+      <p class="fade">The Beats had already explored Buddhism as an alternative to dominant Western values, finding in it new ways of understanding consciousness, experience and material attachment. For Jobs, this spiritual tradition would become something more than an intellectual curiosity.</p>
+      <p class="fade">At Reed College, Jobs and his friend Daniel Kottke developed a shared interest in Zen Buddhism. They established a meditation room in an attic and immersed themselves in Buddhist literature. Among their readings were Shunryu Suzuki’s <i>Zen Mind, Beginner’s Mind</i> and Chögyam Trungpa’s <i>Cutting Through Spiritual Materialism</i>.</p>
     </div>
-    <figure data-title="Steve Jobs, 2007" class="row__img row__img--portrait row__img--right reveal" data-credit="Photograph by Joi Ito, 2007. CC BY 2.0, via Wikimedia Commons.">
-      <img src="assets/img/jobs-2007.jpg" alt="Steve Jobs seated on stage in a black turtleneck and jeans, 2007" data-ph="Steve Jobs, 2007">
-      <figcaption class="label figcap"><span class="fig-no"></span> Steve Jobs, 2007</figcaption>
+    <figure class="passage__fig fig--portrait reveal" data-title="Shunryu Suzuki, 1969" data-credit="Photograph by Tim Buckley, Lynn Good or Robert Boni, Zen Mountain Center, 1969. Public domain, via Wikimedia Commons.">
+      <img src="assets/img/suzuki-1969.jpg" alt="Shunryu Suzuki, author of Zen Mind, Beginner’s Mind, at Zen Mountain Center in 1969" data-ph="Shunryu Suzuki, 1969">
+      <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Shunryu Suzuki at Zen Mountain Center, 1969</span></figcaption>
     </figure>
-  </article>
+  </div>
 
-  <hr class="rule">
-
-  <article class="grid row year">
-    <p class="label row__label">B — Journey</p>
-    <p class="year__num" data-split>1974</p>
-    <div class="row__text year__text">
-      <p class="body body--lg fade">In 1974, Jobs travelled to India in search of spiritual enlightenment. He returned to America with a growing appreciation of intuition, an appreciation that would remain with him throughout his professional life.</p>
-    </div>
-  </article>
-
-  <article class="grid row">
-    <p class="label row__label">C — Intuition</p>
-    <div class="row__text row__text--wide">
-      <blockquote class="quote-lg-block">
-        <p class="quote-lg fade">“I began to realize that an intuitive understanding and consciousness was more significant than abstract thinking and intellectual logical analysis.”</p>
-        <footer class="label">— Steve Jobs, quoted in Isaacson</footer>
+  <div class="grid passage">
+    <p class="label passage__label">B — Intuition</p>
+    <div class="prose">
+      <p class="fade">In 1974, Jobs travelled to India in search of spiritual enlightenment. He returned to America with a growing appreciation of intuition, an appreciation that would remain with him throughout his professional life.</p>
+      <blockquote class="q fade">
+        <p>“I began to realize that an intuitive understanding and consciousness was more significant than abstract thinking and intellectual logical analysis.”</p>
+        <footer class="label q__cite">Steve Jobs, quoted in Isaacson</footer>
       </blockquote>
-      <p class="body body--lg fade">What interested Jobs was the possibility of understanding something without necessarily arriving at that understanding through a conventional process of reasoning. Zen offered him a different way of seeing.</p>
+      <p class="fade">What interested Jobs was the possibility of understanding something without necessarily arriving at that understanding through a conventional process of reasoning. Zen offered him a different way of seeing.</p>
+      <p class="fade">Years later, Jobs described the experience of meditation:</p>
+      <blockquote class="q fade">
+        <p>“If you just sit and observe, you will see how restless your mind is. If you try to calm it, it only makes it worse, but over time it does calm, and when it does, there’s room to hear more subtle things—that’s when your intuition starts to blossom and you start to see things more clearly and be in the present more.”</p>
+        <footer class="label q__cite">Steve Jobs, quoted in Isaacson</footer>
+      </blockquote>
     </div>
-  </article>
-
-  <blockquote class="pull grid">
-    <p class="lede pull__lead fade">Years later, Jobs described the experience of meditation:</p>
-    <p class="pull__text fade">“If you just sit and observe, you will see how restless your mind is. If you try to calm it, it only makes it worse, but over time it does calm, and when it does, there’s room to hear more subtle things — that’s when your intuition starts to blossom and you start to see things more clearly and be in the present more.”</p>
-    <footer class="label pull__cite">— Steve Jobs, quoted in Isaacson</footer>
-  </blockquote>
-
-  <hr class="rule">
-
-  <!-- Argument and quotation side by side, row by row -->
-  <div class="grid pair">
-    <p class="label row__label">D — Emptiness</p>
-    <p class="body body--lg pair__text fade">There is a striking resemblance between this description and the concept of emptiness explored in Suzuki’s <i>Zen Mind, Beginner’s Mind</i>. Suzuki compares the practice of Buddhism to a kind of mental house cleaning:</p>
-    <blockquote class="pair__quote">
-      <p class="quote-lg fade">“You must take everything out of your room and clean it thoroughly.”</p>
-      <footer class="label">— Suzuki</footer>
-    </blockquote>
-  </div>
-  <div class="grid pair">
-    <p class="body body--lg pair__text fade">To Suzuki, preconceived ideas and habitual ways of thinking interfere with our ability to experience things as they are. By freeing ourselves from these assumptions, we become more receptive to what might otherwise escape our attention.</p>
-    <blockquote class="pair__quote">
-      <p class="quote-lg fade">“We have to forget everything which we have in our mind and discover something quite new and different moment after moment.”</p>
-      <footer class="label">— Suzuki</footer>
-    </blockquote>
   </div>
 
-  <div class="grid after">
-    <p class="body body--lg after__text fade">For Jobs, this openness appears to have acquired a creative significance. The ability to perceive subtle details, abandon established assumptions and approach familiar things from unfamiliar perspectives would become particularly relevant to his work in technology.</p>
-    <p class="after__coda fade">Zen was not originally intended as a method of technological innovation. Yet in Jobs’ understanding of it, the philosophical pursuit of mental clarity found a new application in creative thinking.</p>
+  <div class="grid passage passage--fig-left">
+    <figure class="passage__fig fig--tall reveal" data-title="Rock garden, Ryōan-ji, Kyoto" data-credit="Photograph by Bjørn Christian Tørrissen, 2018. CC BY-SA 4.0, via Wikimedia Commons.">
+      <img src="assets/img/ryoanji-garden.jpg" alt="Raked gravel and moss-ringed stones in the Zen rock garden of Ryōan-ji temple, Kyoto" data-ph="Zen rock garden, Ryōan-ji">
+      <figcaption class="figcap"><span class="label"><span class="fig-no"></span> The Zen rock garden at Ryōan-ji, Kyoto, 2018</span></figcaption>
+    </figure>
+    <div class="prose">
+      <p class="label passage__label">C — Emptiness</p>
+      <p class="fade">There is a striking resemblance between this description and the concept of emptiness explored in Suzuki’s <i>Zen Mind, Beginner’s Mind</i>. Suzuki compares the practice of Buddhism to a kind of mental house cleaning:</p>
+      <blockquote class="q fade">
+        <p>“You must take everything out of your room and clean it thoroughly.”</p>
+        <footer class="label q__cite">Shunryu Suzuki</footer>
+      </blockquote>
+      <p class="fade">To Suzuki, preconceived ideas and habitual ways of thinking interfere with our ability to experience things as they are. By freeing ourselves from these assumptions, we become more receptive to what might otherwise escape our attention.</p>
+      <blockquote class="q fade">
+        <p>“We have to forget everything which we have in our mind and discover something quite new and different moment after moment.”</p>
+        <footer class="label q__cite">Shunryu Suzuki</footer>
+      </blockquote>
+      <p class="fade">For Jobs, this openness appears to have acquired a creative significance. The ability to perceive subtle details, abandon established assumptions and approach familiar things from unfamiliar perspectives would become particularly relevant to his work in technology.</p>
+      <p class="fade">Zen was not originally intended as a method of technological innovation. Yet in Jobs’ understanding of it, the philosophical pursuit of mental clarity found a new application in creative thinking.</p>
+    </div>
   </div>
 </section>
 
 <!-- ============ SECTION 03 — THINK DIFFERENT ============ -->
-<section class="section section--light" id="think-different">
+<section class="section section--light article" id="think-different">
   <div class="grid sec-head">
     <h2 class="h2" data-split>Think<br>Different</h2>
-    <p class="label sec-head__label">(03) — The Celebration of Outsiders</p>
-    <p class="lede sec-head__lede fade">By 1997, rebellion had acquired a rather different setting. It was no longer confined to literary circles, bohemian communities or the spiritual explorations of young Americans. It appeared in the advertisements of a technology company.</p>
+    <p class="label sec-head__label">(03) — Think Different</p>
   </div>
-</section>
-
-<!-- Campaign dedication: dark full-width band -->
-<section class="section section--dark crazy" aria-label="Think Different campaign text">
-  <div class="grid">
-    <p class="label row__label">A — The dedication</p>
-    <p class="lede crazy__lead fade">Apple’s <i>Think Different</i> campaign opened with a dedication:</p>
-    <!-- Line breaks follow the original campaign layout. -->
-    <blockquote class="crazy__text">
-      <p data-split>Here’s to the crazy ones.<br>The misfits.<br>The rebels.<br>The troublemakers.<br>The round pegs in the square holes.</p>
-      <p data-split>The ones who see things differently.</p>
-      <p data-split>They’re not fond of rules.<br>And they have no respect for the status quo.</p>
-      <p data-split>You can quote them, disagree with them,<br>glorify or vilify them.<br>About the only thing you can’t do is ignore them.</p>
-      <p data-split>Because they change things.</p>
-      <p data-split>They push the human race forward.</p>
-      <p data-split>While some may see them as the crazy ones,<br>we see genius.</p>
-      <p data-split>Because the people who are crazy enough to think<br>they can change the world, are the ones who do.</p>
-      <footer class="label">— © 1997 Apple Computer, Inc.</footer>
-    </blockquote>
-  </div>
-</section>
-
-<section class="section section--light section--tight" aria-label="Reading the campaign">
-  <article class="grid row">
-    <p class="label row__label">B — The campaign</p>
-    <figure class="row__img row__img--land reveal" data-credit="Apple Computer, Inc. Think Different print advertisements, 1997. Reproduced for educational purposes.">
-      <img src="assets/img/think-different-posters.jpg" alt="Grid of eight black-and-white Think Different print advertisements from Apple’s 1997 campaign" data-ph="Think Different print advertisements, 1997">
-      <figcaption class="label figcap"><span class="fig-no"></span> Think Different print advertisements, Apple, 1997</figcaption>
-    </figure>
-    <div class="row__text row__text--narrow">
-      <p class="body fade">There is something distinctly reminiscent of the Beats in this celebration of the unconventional individual. The campaign presents those who resist established norms not as social failures, but as the very people capable of transforming society.</p>
-      <p class="body fade">The language is particularly revealing. The advertisement takes words ordinarily associated with social disapproval and transforms them into expressions of admiration. To be a misfit is no longer to be excluded; it is to possess a creative capacity that conventional society has failed to recognise.</p>
-    </div>
-  </article>
-
-  <div class="grid">
-    <p class="statement statement--plain fade">Apple was not simply advertising computers. It was articulating a cultural identity.</p>
-  </div>
-
   <hr class="rule">
 
-  <div class="grid pair">
-    <p class="label row__label">C — The mission</p>
-    <p class="lede pair__text fade">Jobs himself explained:</p>
-    <blockquote class="pair__quote pair__quote--wide">
-      <p class="quote-xl fade">“Apple is about people who think outside the box, who want to use computers to help them change the world.”</p>
-      <footer class="label">— Steve Jobs, quoted in Isaacson</footer>
-    </blockquote>
+  <div class="grid passage">
+    <p class="label passage__label">A — 1997</p>
+    <div class="prose">
+      <h3 class="h3 fade">The Celebration of Outsiders</h3>
+      <p class="fade">When Jobs returned to Apple in 1997, the company was struggling financially and had lost much of its former identity. Rather than promoting the technical capabilities of its products, Jobs sought to re-establish Apple as a company that stood for creativity and independent thinking. The Think Different campaign emerged from this ambition, featuring figures whose unconventional ideas had transformed the world.</p>
+      <p class="fade">Apple’s <i>Think Different</i> campaign opened with a dedication:</p>
+      <!-- Line breaks follow the original campaign layout. -->
+      <blockquote class="q q--verse fade">
+        <p>Here’s to the crazy ones.<br>The misfits.<br>The rebels.<br>The troublemakers.<br>The round pegs in the square holes.</p>
+        <p>The ones who see things differently.</p>
+        <p>They’re not fond of rules.<br>And they have no respect for the status quo.</p>
+        <p>You can quote them, disagree with them,<br>glorify or vilify them.<br>About the only thing you can’t do is ignore them.</p>
+        <p>Because they change things.</p>
+        <p>They push the human race forward.</p>
+        <p>While some may see them as the crazy ones,<br>we see genius.</p>
+        <p>Because the people who are crazy enough to think<br>they can change the world, are the ones who do.</p>
+        <footer class="label q__cite">© 1997 Apple Computer, Inc.</footer>
+      </blockquote>
+      <figure class="in-prose reveal" data-title="Think Different print advertisements, 1997" data-credit="Apple Computer, Inc. Think Different print advertisements, 1997. Reproduced for educational purposes.">
+        <img src="assets/img/think-different-posters.jpg" alt="Grid of eight black-and-white Think Different print advertisements from Apple’s 1997 campaign" data-ph="Think Different print advertisements, 1997">
+        <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Think Different print advertisements, Apple, 1997</span></figcaption>
+      </figure>
+    </div>
   </div>
 
-  <div class="grid after">
-    <p class="body body--lg after__text fade">The computer, in this conception, becomes an instrument of individual expression. The rebellious spirit that had once challenged mainstream American culture was now being associated with technological creativity.</p>
+  <div class="grid passage">
+    <p class="label passage__label">B — The campaign</p>
+    <div class="prose">
+      <p class="fade">There is something distinctly reminiscent of the Beats in this celebration of the unconventional individual. The campaign presents those who resist established norms not as social failures, but as the very people capable of transforming society.</p>
+      <p class="fade">The language is particularly revealing. The advertisement takes words ordinarily associated with social disapproval and transforms them into expressions of admiration. To be a misfit is no longer to be excluded; it is to possess a creative capacity that conventional society has failed to recognise.</p>
+      <p class="fade">Apple was not simply advertising computers. It was articulating a cultural identity.</p>
+      <p class="fade">Jobs himself explained:</p>
+      <blockquote class="q fade">
+        <p>“Apple is about people who think outside the box, who want to use computers to help them change the world.”</p>
+        <footer class="label q__cite">Steve Jobs, quoted in Isaacson</footer>
+      </blockquote>
+      <p class="fade">The computer, in this conception, becomes an instrument of individual expression. The rebellious spirit that had once challenged mainstream American culture now reached a wider audience through the Macintosh.</p>
+    </div>
   </div>
 </section>
 
 <!-- ============ SECTION 04 — THE ESSENCE OF SIMPLICITY ============ -->
-<section class="section section--grey" id="simplicity">
+<section class="section section--grey article" id="simplicity">
   <div class="grid sec-head">
     <h2 class="h2" data-split>The Essence<br>of Simplicity</h2>
     <p class="label sec-head__label">(04) — Bauhaus × Zen</p>
-    <p class="lede sec-head__lede fade">The countercultural dimensions of Jobs’ philosophy were expressed not only through Apple’s advertising but also, in a different form, through the appearance of its products.</p>
   </div>
-
   <hr class="rule">
 
-  <article class="grid row">
-    <p class="label row__label">A — Bauhaus</p>
-    <figure data-title="Steve Jobs with the Macintosh, 1984" class="row__img row__img--portrait reveal" data-credit="Photograph by Bernard Gotfryd, January 1984. Library of Congress; public domain, via Wikimedia Commons.">
+  <div class="grid passage">
+    <p class="label passage__label">A — Bauhaus</p>
+    <div class="prose">
+      <p class="fade">The countercultural dimensions of Jobs’ philosophy were expressed not only through Apple’s advertising but also, in a different form, through the appearance of its products.</p>
+      <figure class="inset reveal" data-title="Apple II, 1977" data-credit="Photograph by The wub, Computer History Museum, 2023. CC BY-SA 4.0, via Wikimedia Commons.">
+        <img src="assets/img/apple-ii.jpg" alt="An Apple II computer from 1977 with its beige moulded case and keyboard" data-ph="Apple II, 1977">
+        <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Apple II (1977), Computer History Museum</span></figcaption>
+      </figure>
+      <p class="fade">Jobs was attracted to the Bauhaus notion of clean, functional modernism produced for the masses. From Apple’s early years, he believed that thoughtful industrial design could distinguish its computers from competing products. The colourful simplicity of the Apple logo and the carefully designed casing of the Apple II reflected this ambition.</p>
+    </div>
+  </div>
+
+  <figure class="plate reveal" data-title="Bauhaus building, Dessau" data-credit="Photograph by A. Savin, June 2024. Free Art License, via Wikimedia Commons.">
+    <img src="assets/img/bauhaus-dessau.jpg" alt="The glass-walled workshop wing of the Bauhaus building in Dessau, designed by Walter Gropius" data-ph="Bauhaus building, Dessau">
+    <figcaption class="figcap"><span class="label"><span class="fig-no"></span> The Bauhaus building in Dessau (Walter Gropius, 1926), photographed in 2024</span></figcaption>
+  </figure>
+
+  <div class="grid passage passage--fig-right">
+    <p class="label passage__label">B — Bright and pure</p>
+    <div class="prose">
+      <p class="fade">Jobs wanted Apple’s products to depart from the heavy industrial appearance commonly associated with technological equipment.</p>
+      <blockquote class="q fade">
+        <p>“We will make them bright and pure and honest about being high-tech, rather than a heavy industrial look of black, black, black, black.”</p>
+        <footer class="label q__cite">Steve Jobs, quoted in Isaacson</footer>
+      </blockquote>
+      <p class="fade">Technology did not necessarily have to look intimidating or complicated. It could possess an aesthetic appeal of its own, and its sophistication could be communicated through simplicity rather than visual complexity.</p>
+    </div>
+    <figure class="passage__fig fig--portrait reveal" data-title="Steve Jobs with the Macintosh, 1984" data-credit="Photograph by Bernard Gotfryd, January 1984. Library of Congress; public domain, via Wikimedia Commons.">
       <img src="assets/img/jobs-1984-macintosh.jpg" alt="Steve Jobs leaning behind a Macintosh computer, January 1984" data-ph="Steve Jobs with the Macintosh, 1984">
-      <figcaption class="label figcap"><span class="fig-no"></span> Steve Jobs with the Macintosh, 1984</figcaption>
+      <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Steve Jobs with the Macintosh, January 1984</span></figcaption>
     </figure>
-    <div class="row__text row__text--narrow">
-      <h3 class="h3 fade">A Bauhaus aesthetic</h3>
-      <p class="body fade">Jobs was attracted to the Bauhaus notion of clean, functional modernism produced for the masses. From Apple’s early years, he believed that thoughtful industrial design could distinguish its computers from competing products. The colourful simplicity of the Apple logo and the carefully designed casing of the Apple II reflected this ambition.</p>
-    </div>
-  </article>
-
-  <blockquote class="pull grid">
-    <p class="lede pull__lead fade">Jobs wanted Apple’s products to depart from the heavy industrial appearance commonly associated with technological equipment.</p>
-    <p class="pull__text fade">“We will make them bright and pure and honest about being high-tech, rather than a heavy industrial look of black, black, black, black.”</p>
-    <footer class="label pull__cite">— Steve Jobs, quoted in Isaacson</footer>
-  </blockquote>
-
-  <div class="grid after">
-    <p class="body body--lg after__text fade">Technology did not necessarily have to look intimidating or complicated. It could possess an aesthetic appeal of its own, and its sophistication could be communicated through simplicity rather than visual complexity.</p>
   </div>
 
-  <hr class="rule">
-
-  <article class="grid row">
-    <p class="label row__label">B — Zen</p>
-    <div class="row__text row__text--wide">
-      <h3 class="h3 fade">Zen and the aesthetics of simplicity</h3>
-      <p class="body body--lg fade">Bauhaus, however, was not the only tradition that informed Jobs’ appreciation of minimalism. His engagement with Zen Buddhism provided a philosophical counterpart to his interest in modernist design.</p>
-    </div>
-    <figure data-title="Steve Jobs with the MacBook Air, 2008" class="row__img row__img--small row__img--right reveal" data-credit="Photograph by Matthew Yohe, 2008. CC BY 3.0, via Wikimedia Commons.">
-      <img src="assets/img/jobs-2008-macbook-air.jpg" alt="Steve Jobs holding up a MacBook Air, 2008" data-ph="Steve Jobs with the MacBook Air, 2008">
-      <figcaption class="label figcap"><span class="fig-no"></span> Steve Jobs with the MacBook Air, 2008</figcaption>
-    </figure>
-  </article>
-
-  <div class="grid pair">
-    <p class="body body--lg pair__text fade">Suzuki’s metaphor of cleaning a room offers an interesting way of approaching Apple’s aesthetics. Once everything has been removed, one can begin to decide what genuinely belongs there.</p>
-    <blockquote class="pair__quote">
-      <p class="quote-lg fade">“But if they are not necessary, there is no need to keep them.”</p>
-      <footer class="label">— Suzuki (112)</footer>
-    </blockquote>
-  </div>
-
-  <div class="grid after">
-    <p class="body body--lg after__text fade">Suzuki was concerned with the mind, not industrial design. Nevertheless, the passage suggests a principle that resonates with Apple’s approach to simplicity: the deliberate removal of unnecessary elements in order to reveal what is essential.</p>
-  </div>
-
-  <hr class="rule">
-
-  <article class="grid row row--flip">
-    <p class="label row__label">C — iPod</p>
-    <div class="row__text">
-      <h3 class="h3 fade">Concealed complexity</h3>
-      <p class="body fade">An object such as the iPod illustrates how this philosophy might be expressed through technology. Despite the complexity of its internal engineering, its external appearance is remarkably restrained. Its simplicity does not suggest an absence of sophistication; rather, sophistication lies partly in the ability to conceal unnecessary complexity from the user.</p>
-    </div>
-    <figure data-title="Steve Jobs, 2010" class="row__img row__img--small reveal" data-credit="Photograph by Matthew Yohe, June 2010. CC BY-SA 3.0, via Wikimedia Commons.">
-      <img src="assets/img/jobs-2010.jpg" alt="Steve Jobs smiling and holding up an iPhone, 2010" data-ph="Steve Jobs, 2010">
-      <figcaption class="label figcap"><span class="fig-no"></span> Steve Jobs, 2010</figcaption>
-    </figure>
-  </article>
-
-  <!-- Closing paragraph of the section, set across three columns -->
-  <div class="grid triptych">
-    <div class="triptych__col fade">
-      <p class="label">01 — Bauhaus</p>
-      <p class="triptych__word">Clean</p>
-      <p class="body">Where the Bauhaus tradition offered Jobs a visual and functional language,</p>
-    </div>
-    <div class="triptych__col fade">
-      <p class="label">02 — Zen</p>
-      <p class="triptych__word">Empty</p>
-      <p class="body">Zen offered a philosophical appreciation of clarity, focus and simplicity.</p>
-    </div>
-    <div class="triptych__col fade">
-      <p class="label">03 — Apple</p>
-      <p class="triptych__word">Pure</p>
-      <p class="body">In Apple’s products, these two traditions could coexist.</p>
+  <div class="grid passage">
+    <p class="label passage__label">C — Zen</p>
+    <div class="prose">
+      <p class="fade">Bauhaus, however, was not the only tradition that informed Jobs’ appreciation of minimalism. His engagement with Zen Buddhism provided a philosophical counterpart to his interest in modernist design.</p>
+      <p class="fade">Suzuki’s metaphor of cleaning a room offers an interesting way of approaching Apple’s aesthetics. Once everything has been removed, one can begin to decide what genuinely belongs there.</p>
+      <blockquote class="q fade">
+        <p>“But if they are not necessary, there is no need to keep them.” (112)</p>
+        <footer class="label q__cite">Shunryu Suzuki</footer>
+      </blockquote>
+      <p class="fade">Suzuki was concerned with the mind, not industrial design. Nevertheless, the passage suggests a principle that resonates with Apple’s approach to simplicity: the deliberate removal of unnecessary elements in order to reveal what is essential.</p>
+      <figure class="inset reveal" data-title="iPod, 2004" data-credit="Photograph by pvera (Flickr), 30 November 2004. CC BY 2.0, via Wikimedia Commons.">
+        <img src="assets/img/ipod-2004.jpg" alt="An early white iPod with its round control wheel" data-ph="iPod, 2004">
+        <figcaption class="figcap"><span class="label"><span class="fig-no"></span> An early iPod, photographed in 2004</span></figcaption>
+      </figure>
+      <p class="fade">An object such as the iPod illustrates how this philosophy might be expressed through technology. Despite the complexity of its internal engineering, its external appearance is remarkably restrained. Its simplicity does not suggest an absence of sophistication; rather, sophistication lies partly in the ability to conceal unnecessary complexity from the user.</p>
+      <p class="fade">Where the Bauhaus tradition offered Jobs a visual and functional language, Zen offered a philosophical appreciation of clarity, focus and simplicity. In Apple’s products, these two traditions could coexist.</p>
     </div>
   </div>
 </section>
 
 <!-- ============ SECTION 05 — THE CULTURAL AFTERLIFE (dark) ============ -->
-<section class="section section--dark" id="conclusion">
+<section class="section section--dark article" id="conclusion">
   <div class="grid sec-head">
     <h2 class="h2" data-split>The Cultural<br>Afterlife</h2>
     <p class="label sec-head__label">(05) — Conclusion</p>
-    <p class="lede sec-head__lede fade">What remains of the Beat Generation in the products and philosophy of Apple?</p>
+  </div>
+  <hr class="rule">
+
+  <div class="grid passage">
+    <p class="label passage__label">A — What survived</p>
+    <div class="prose">
+      <p class="fade">What remains of the Beat Generation in the products and philosophy of Apple?</p>
+      <p class="fade">Certainly, the Beats did not invent the personal computer, nor can Apple’s industrial design be attributed entirely to their influence. What survived was something less tangible: an attitude towards conformity, a fascination with alternative ways of understanding the world, and a conviction that individual creativity could challenge established conventions.</p>
+      <p class="fade">Through Jobs, these values found a new cultural expression. Spiritual exploration became associated with creative intuition. Nonconformity became a principle of technological innovation. The philosophical appreciation of simplicity acquired a physical form in the design of consumer electronics.</p>
+    </div>
   </div>
 
-  <hr class="rule">
-
-  <article class="grid row">
-    <p class="label row__label">A — What survived</p>
-    <div class="conclusion__text">
-      <p class="body body--xl fade">Certainly, the Beats did not invent the personal computer, nor can Apple’s industrial design be attributed entirely to their influence. What survived was something less tangible: an attitude towards conformity, a fascination with alternative ways of understanding the world, and a conviction that individual creativity could challenge established conventions.</p>
-      <p class="body body--xl fade">Through Jobs, these values found a new cultural expression. Spiritual exploration became associated with creative intuition. Nonconformity became a principle of technological innovation. The philosophical appreciation of simplicity acquired a physical form in the design of consumer electronics.</p>
+  <div class="grid passage passage--fig-right">
+    <p class="label passage__label">B — Everyday life</p>
+    <div class="prose">
+      <p class="fade">Perhaps the greatest achievement of this rebellious spirit lies in its ability to transform everyday life. From the Macintosh to the iPhone, Apple challenged assumptions about what technology could be and what people could do with it. Today, many of us can hardly imagine a day without our iphone and Macbook. What once appeared to be the unconventional ambitions of a college dropout has become an integral part of modern life. For Jobs, the significance of creativity lay not merely in its commercial rewards, but in its capacity to leave something meaningful in the world.</p>
+      <p class="fade">And in this sense, Apple’s achievements might be understood as a triumph of the Beat. Rebellion was no longer simply a means of escaping the conventions of society; it became a means of transforming society itself.</p>
+      <p class="fade">The journey from Beat to Byte is, ultimately, a story of how rebellion became innovation—and how innovation changed the way we live.</p>
     </div>
-  </article>
-
-  <hr class="rule">
-
-  <article class="grid row">
-    <p class="label row__label">B — Reinvention</p>
-    <div class="conclusion__text">
-      <p class="body body--lg fade">But this transformation also exposes the ambiguities of counterculture’s legacy. The rejection of materialism helped inform the philosophy of a man whose company would produce some of the most desirable material objects of the modern era. Rebellion became a corporate message, and individuality became something that could be expressed through consumption.</p>
-      <p class="body body--lg fade">Perhaps Apple’s relationship with the Beats is best understood not as the straightforward preservation of a cultural tradition, but as its reinvention. The ideals of counterculture survived, although the purposes they served had changed.</p>
-    </div>
-  </article>
-
-  <div class="grid conclusion">
-    <p class="statement statement--plain conclusion__final fade">The journey from Beat to Byte is, ultimately, a story of how rebellion became innovation — and how innovation became commerce.</p>
+    <figure class="passage__fig fig--portrait reveal" data-title="Steve Jobs, 2010" data-credit="Photograph by Matthew Yohe, June 2010. CC BY-SA 3.0, via Wikimedia Commons.">
+      <img src="assets/img/jobs-2010.jpg" alt="Steve Jobs smiling and holding up an iPhone, 2010" data-ph="Steve Jobs, 2010">
+      <figcaption class="figcap"><span class="label"><span class="fig-no"></span> Steve Jobs holding an iPhone, June 2010</span></figcaption>
+    </figure>
   </div>
 
   <p class="display display--end" data-split>From Beat<br>to Byte.</p>
 </section>
+
 
 <!-- ============ WORKS CITED ============ -->
 <section class="section section--light" id="works-cited">

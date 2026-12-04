@@ -31,15 +31,20 @@ assets/img/           images
   | File | Section |
   |---|---|
   | `jobs-portrait.png` | Cover |
+  | `kerouac-1956.jpg` | Introduction |
   | `jobs-1972.jpg` | 01 Rebellion |
-  | `jobs-2007-red-shawl.jpg` | 01 Rebellion |
-  | `jobs-2007.jpg` | 02 Zen |
+  | `reed-college-snow.jpg` | 01 Rebellion (full width) |
+  | `suzuki-1969.jpg` | 02 Zen |
+  | `ryoanji-garden.jpg` | 02 Zen |
   | `think-different-posters.jpg` | 03 Think Different |
+  | `apple-ii.jpg` | 04 Simplicity (inset) |
+  | `bauhaus-dessau.jpg` | 04 Simplicity (full width) |
   | `jobs-1984-macintosh.jpg` | 04 Simplicity |
-  | `jobs-2008-macbook-air.jpg` | 04 Simplicity |
-  | `jobs-2010.jpg` | 04 Simplicity |
+  | `ipod-2004.jpg` | 04 Simplicity (inset) |
+  | `jobs-2010.jpg` | 05 Legacy |
 
-- **Image credits:** edit the `data-credit` (and `data-title`) attribute on each `<figure>`. Figure numbers and the Image Credits list in Works Cited are generated from these automatically.
+- **Layout:** each section is a run of passages. Use `passage` for text only, `passage passage--fig-right` or `passage passage--fig-left` for prose beside a photograph, `figure.plate` for a full-width photograph between passages, and `figure.inset` for a small photograph floated beside a paragraph. Quotations use `blockquote.q`.
+- **Image credits:** edit the `data-credit` (and `data-title`) attribute on each `<figure>`. Figure numbers, the credit line under each caption and the Image Credits list in Works Cited are generated from these automatically.
 - **Headline line breaks:** use `<br>` inside any element marked `data-split`. Each line animates in separately.
 - **Colours, fonts and spacing:** change the variables in `:root` at the top of `style.css`.
 
