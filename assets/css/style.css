@@ -569,3 +569,8 @@ figure img, .ph {
   .footer__base .label:first-child, .footer__base .label:last-child { grid-column: 1 / 13; justify-self: start; }
   .footer__base { row-gap: 6px; }
 }
+
+/* wider right-hand photo (Think Different posters) */
+@media (min-width: 901px) {
+  .passage .fig--wide { grid-column: 9 / 13; }
+}
