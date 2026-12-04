@@ -43,7 +43,7 @@ assets/img/           images
   | `jobs-2010.jpg` | 05 Legacy |
 
 - **Layout:** every section shares one centred container (`--container` in `style.css`). Each section is a run of passages: `passage` for text only (centred reading column), `passage passage--fig-right` or `passage passage--fig-left` for text beside a photograph (60:40), and `figure.plate` for a larger photograph between passages. Photographs keep their natural proportions. Quotations use `blockquote.q`.
-- **Image credits:** edit the `data-credit` (and `data-title`) attribute on each `<figure>`. Figure numbers, the credit line under each caption and the Image Credits list in Works Cited are generated from these automatically.
+- **Image credits:** edit the `data-credit` (and `data-title`) attribute on each `<figure>`. Figure numbers and the credit line under each caption are generated from these automatically.
 - **Headline line breaks:** use `<br>` inside any element marked `data-split`. Each line animates in separately.
 - **Colours, fonts and spacing:** change the variables in `:root` at the top of `style.css`.
 
@@ -57,3 +57,5 @@ assets/img/           images
 
 - Switzer (Fontshare): headlines and body text.
 - Spline Sans Mono (Google Fonts): labels.
+- Newsreader italic (Google Fonts): quotations.
+- Bodoni Moda (Google Fonts): the drop cap opening each section (add `class="dropcap"` to a paragraph).

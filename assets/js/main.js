@@ -30,8 +30,7 @@
     else img.addEventListener('error', function () { toPlaceholder(img); });
   });
 
-  /* ---------- 2. Figure numbers + image credits ---------- */
-  var credits = document.getElementById('credits');
+  /* ---------- 2. Figure numbers + credit line under each caption ---------- */
   document.querySelectorAll('figure[data-credit]').forEach(function (fig, i) {
     var n = 'Fig. ' + (i + 1);
     var no = fig.querySelector('.fig-no');
@@ -42,18 +41,6 @@
       cr.className = 'figcap__credit';
       cr.textContent = fig.dataset.credit;
       cap.appendChild(cr);
-    }
-    if (credits) {
-      var li = document.createElement('li');
-      var lab = document.createElement('span');
-      lab.className = 'label';
-      lab.textContent = n;
-      var txt = document.createElement('span');
-      var title = fig.dataset.title;
-      txt.textContent = (title ? title + '. ' : '') + fig.dataset.credit;
-      li.appendChild(lab);
-      li.appendChild(txt);
-      credits.appendChild(li);
     }
   });
 
@@ -121,30 +108,5 @@
     toggle.addEventListener('click', function () { setMenu(menu.hidden); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
-  }
-  /* ---------- 7. Line a photo up with a given line of its passage ----------
-     <figure data-align-to="id"> gets a top margin so it starts level with
-     that element. Desktop only; on narrow screens the layout is one column. */
-  var aligned = document.querySelectorAll('[data-align-to]');
-  function topWithin(el, stop) {
-    var y = 0;
-    while (el && el !== stop) { y += el.offsetTop; el = el.offsetParent; }
-    return y;
-  }
-  function alignFigures() {
-    aligned.forEach(function (fig) {
-      var target = document.getElementById(fig.dataset.alignTo);
-      fig.style.marginTop = '';
-      if (!target || window.innerWidth <= 900) return;
-      var section = fig.closest('section');
-      var d = topWithin(target, section) - topWithin(fig, section);
-      if (d > 0) fig.style.marginTop = d + 'px';
-    });
-  }
-  if (aligned.length) {
-    alignFigures();
-    window.addEventListener('resize', alignFigures);
-    window.addEventListener('load', alignFigures);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignFigures);
   }
 })();
