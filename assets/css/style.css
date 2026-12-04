@@ -391,27 +391,30 @@ figure img, .ph {
 }
 
 /* =====================================================================
-   Article: each section is a run of passages of continuous prose
+   Article: three passage layouts on one 12-column grid
+   .passage               text only — reading column centred (cols 4–9)
+   .passage--fig-right    prose 60 : photograph 40  (cols 2–7 | 8–11)
+   .passage--fig-left     photograph 40 : prose 60  (cols 2–5 | 6–11)
    ===================================================================== */
 .article > .rule { margin-bottom: clamp(48px, 6vw, 88px); }
 
-.passage { row-gap: 24px; align-items: start; }
+.passage { row-gap: 24px; align-items: start; max-width: 1760px; margin-inline: auto; }
 .passage + .passage,
 .passage + .plate,
 .plate + .passage { margin-top: clamp(72px, 9vw, 136px); }
 
-/* subsection marker: mono label in the left margin */
-.passage__label { grid-column: 1 / 3; color: var(--muted); padding-top: .4em; }
-.prose .passage__label { margin-bottom: 1.8em; padding-top: 0; }
+/* subsection marker: mono label at the head of the reading column */
+.passage__label { color: var(--muted); margin-bottom: 1.8em; }
 
 /* the reading column: ~65–72 characters per line */
-.prose { grid-column: 3 / 9; max-width: 36em; min-width: 0; }
-.passage--fig-left .prose { grid-column: 7 / 13; }
+.prose { grid-column: 4 / 10; justify-self: center; width: 100%; max-width: 36em; min-width: 0; }
+.passage--fig-right .prose { grid-column: 2 / 8; grid-row: 1; justify-self: end; }
+.passage--fig-left .prose { grid-column: 6 / 12; grid-row: 1; justify-self: start; }
 
 /* one style for every body paragraph and every quotation */
 .prose p:not(.label), .q p {
   font-weight: 400;
-  font-size: clamp(17px, 1.2vw, 19px);
+  font-size: clamp(17px, calc(14.5px + .22vw), 21px);
   line-height: 1.62;
   letter-spacing: -.003em;
 }
@@ -426,30 +429,16 @@ figure img, .ph {
 .q__cite { display: block; margin-top: 1em; color: var(--muted); }
 
 /* photograph beside the prose (stays in view while the passage scrolls) */
-.passage__fig { grid-column: 10 / 13; position: sticky; top: 84px; }
-.passage--fig-left .passage__fig { grid-column: 1 / 6; grid-row: 1 / 3; }
-.passage--fig-left .fig--portrait { grid-column: 2 / 5; }
-/* keep right-hand photos clear of the page edge */
-@media (min-width: 901px) {
-  .passage:not(.passage--fig-left) .passage__fig { margin-right: clamp(24px, 5vw, 80px); }
-}
-.passage--fig-left .prose { grid-row: 1 / 3; }
+.passage__fig { position: sticky; top: 84px; grid-row: 1; }
+.passage--fig-right .passage__fig { grid-column: 8 / 12; margin-left: clamp(16px, 3vw, 56px); }
+.passage--fig-left .passage__fig { grid-column: 2 / 6; margin-right: clamp(16px, 3vw, 56px); }
 .fig--portrait img, .fig--portrait .ph { aspect-ratio: 4 / 5; }
 .fig--square img, .fig--square .ph { aspect-ratio: 1; }
-.fig--tall img, .fig--tall .ph { aspect-ratio: 3 / 4; }
 .fig--land img, .fig--land .ph { aspect-ratio: 4 / 3; }
 
 /* full-width photograph between passages */
 .plate { padding-inline: var(--gutter); }
-.plate img, .plate .ph { aspect-ratio: 21 / 9; }
-
-/* smaller photograph floated beside a paragraph; hangs into the margin */
-.inset { float: right; width: 44%; margin: .4em 0 1.4em 1.8em; }
-.passage:not(.passage--fig-left) .inset { margin-right: -40%; width: 52%; }
-.prose::after { content: ""; display: block; clear: both; }
-
-/* photograph inside the reading column */
-.in-prose { margin: 2.2em 0 0; }
+.plate img, .plate .ph { aspect-ratio: 21 / 9; max-height: 78vh; }
 
 .display--end { padding-inline: var(--gutter); margin-top: clamp(96px, 12vw, 200px); }
 
@@ -530,16 +519,11 @@ figure img, .ph {
   .sec-head .h2 { grid-column: 1 / 13; grid-row: 2; }
   .sec-head__label { grid-column: 1 / 13; grid-row: 1; justify-self: start; text-align: left; padding-top: 0; margin-bottom: 20px; }
 
-  .passage__label, .prose, .passage--fig-left .prose, .row__label,
-  .cited, .credits { grid-column: 1 / 13; }
-  .passage--fig-left .prose { grid-row: auto; }
-  .prose { max-width: 38em; }
-
-  .passage__fig, .passage--fig-left .passage__fig { position: relative; top: auto; grid-row: auto; grid-column: 1 / 9; margin-top: 16px; }
-  .passage--fig-left .passage__fig { margin: 0 0 16px; }
-  .fig--land, .passage--fig-left .fig--land { grid-column: 1 / 13; }
-
-  .passage:not(.passage--fig-left) .inset { margin-right: 0; width: 44%; }
+  .row__label, .cited, .credits { grid-column: 1 / 13; }
+  .prose, .passage--fig-right .prose, .passage--fig-left .prose { grid-column: 1 / 13; grid-row: auto; justify-self: start; max-width: 38em; }
+  .passage__fig, .passage--fig-right .passage__fig, .passage--fig-left .passage__fig { position: relative; top: auto; grid-row: auto; grid-column: 1 / 9; margin: 0; }
+  .passage--fig-right .passage__fig { margin-top: 16px; }
+  .passage .fig--land, .passage__fig:not([class*="fig--"]) { grid-column: 1 / 13; }
   .plate img, .plate .ph { aspect-ratio: 3 / 2; }
 
   .footer__grid > div:nth-child(1), .footer__grid > div:nth-child(2) { grid-column: span 6; }
@@ -562,15 +546,10 @@ figure img, .ph {
 
 @media (max-width: 560px) {
   :root { --gutter: 16px; }
-  .passage__fig, .passage--fig-left .passage__fig { grid-column: 1 / 13; }
-  .inset, .passage:not(.passage--fig-left) .inset { float: none; width: 100%; margin: 1.6em 0; }
+  .passage__fig, .passage--fig-right .passage__fig, .passage--fig-left .passage__fig { grid-column: 1 / 13; }
   .q { padding-left: 1.1em; }
   .credits li { grid-template-columns: 1fr; gap: 4px; }
   .footer__base .label:first-child, .footer__base .label:last-child { grid-column: 1 / 13; justify-self: start; }
   .footer__base { row-gap: 6px; }
 }
 
-/* wider right-hand photo (Think Different posters) */
-@media (min-width: 901px) {
-  .passage .fig--wide { grid-column: 9 / 13; }
-}
