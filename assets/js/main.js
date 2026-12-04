@@ -122,4 +122,29 @@
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
   }
+  /* ---------- 7. Line a photo up with a given line of its passage ----------
+     <figure data-align-to="id"> gets a top margin so it starts level with
+     that element. Desktop only; on narrow screens the layout is one column. */
+  var aligned = document.querySelectorAll('[data-align-to]');
+  function topWithin(el, stop) {
+    var y = 0;
+    while (el && el !== stop) { y += el.offsetTop; el = el.offsetParent; }
+    return y;
+  }
+  function alignFigures() {
+    aligned.forEach(function (fig) {
+      var target = document.getElementById(fig.dataset.alignTo);
+      fig.style.marginTop = '';
+      if (!target || window.innerWidth <= 900) return;
+      var section = fig.closest('section');
+      var d = topWithin(target, section) - topWithin(fig, section);
+      if (d > 0) fig.style.marginTop = d + 'px';
+    });
+  }
+  if (aligned.length) {
+    alignFigures();
+    window.addEventListener('resize', alignFigures);
+    window.addEventListener('load', alignFigures);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignFigures);
+  }
 })();

@@ -465,6 +465,8 @@ figure img, .ph {
 .passage__fig .ph { aspect-ratio: 4 / 5; }
 /* photo that illustrates the end of its passage sits beside that paragraph */
 .passage__fig--end { position: static; align-self: end; }
+/* photo lined up with a particular line of its passage (offset set by main.js) */
+.passage__fig--aligned { position: static; }
 
 /* larger photograph between passages: narrower than the container, centred */
 .article > .plate { max-width: 1040px; padding-inline: var(--gutter); }
