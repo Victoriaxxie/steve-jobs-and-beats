@@ -31,16 +31,16 @@ assets/img/           images
   | File | Section |
   |---|---|
   | `jobs-portrait.png` | Cover |
-  | `jobs-1972.jpg` | 01 Rebellion |
-  | `reed-college-snow.jpg` | 01 Rebellion (full width) |
-  | `suzuki-1969.jpg` | 02 Zen |
-  | `ryoanji-garden.jpg` | 02 Zen |
-  | `think-different-posters.jpg` | 03 Think Different |
-  | `apple-ii.jpg` | 04 Simplicity |
-  | `bauhaus-dessau.jpg` | 04 Simplicity (full width) |
-  | `jobs-1984-macintosh.jpg` | 04 Simplicity |
-  | `ipod-2004.jpg` | 04 Simplicity |
-  | `jobs-2010.jpg` | 05 Legacy |
+  | `jobs-1972.jpg` | 01 Live different |
+  | `reed-college-snow.jpg` | 01 Live different (full width) |
+  | `suzuki-1969.jpg` | 02 See different |
+  | `ryoanji-garden.jpg` | 02 See different |
+  | `apple-ii.jpg` | 03 Build different |
+  | `bauhaus-dessau.jpg` | 03 Build different (full width) |
+  | `jobs-1984-macintosh.jpg` | 03 Build different |
+  | `ipod-2004.jpg` | 03 Build different |
+  | `think-different-posters.jpg` | 04 Think Different |
+  | `jobs-2010.jpg` | 05 Change different |
 
 - **Layout:** every section shares one centred container (`--container` in `style.css`). Each section is a run of passages: `passage` for text only (centred reading column), `passage passage--fig-right` or `passage passage--fig-left` for text beside a photograph (60:40), and `figure.plate` for a larger photograph between passages. Photographs keep their natural proportions. Quotations use `blockquote.q`.
 - **Image credits:** edit the `data-credit` (and `data-title`) attribute on each `<figure>`. Figure numbers and the credit line under each caption are generated from these automatically.

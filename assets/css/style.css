@@ -383,6 +383,8 @@ figure img, .ph {
 .hero__bar a:first-child { border-left: 0; }
 .hero__bar a:hover { text-decoration: underline; }
 .hero__bar .label { font-size: 11px; }
+/* Longer chapter names: allow two lines on mid-size screens rather than overflowing */
+@media (max-width: 1200px) { .hero__bar a { white-space: normal; line-height: 1.1; } }
 
 /* Desktop: the top nav waits until the cover has scrolled away */
 @media (min-width: 1081px) {
