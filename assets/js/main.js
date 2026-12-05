@@ -1,4 +1,4 @@
-/* From Beat to Byte — interactions (vanilla JS, no dependencies) */
+/* Think Different — interactions (vanilla JS, no dependencies) */
 (function () {
   'use strict';
 

@@ -1,5 +1,5 @@
 /* =====================================================================
-   From Beat to Byte — editorial stylesheet
+   Think Different — editorial stylesheet
    Swiss / editorial minimalism. No gradients, no rounded corners,
    no shadows. Edit the tokens below to restyle the whole site.
    ===================================================================== */
@@ -237,7 +237,10 @@ figure img, .ph {
 .hero__mast {
   font-family: var(--f-mono);
   font-weight: 500;
-  font-size: clamp(15px, 1.35vw, 20px);
+  /* Capped so the longest word ("Different") fits inside the rail */
+  font-size: min(clamp(15px, 1.35vw, 20px), calc((clamp(88px, 8vw, 128px) - var(--gutter) - 10px) / 5.5));
+  letter-spacing: -.02em;
+  margin-right: calc(10px - var(--gutter));
   line-height: 1.05;
   text-transform: uppercase;
 }
@@ -252,9 +255,6 @@ figure img, .ph {
   padding: 22px var(--gutter) clamp(32px, 4vw, 56px);
   min-width: 0;
 }
-.hero__top { grid-column: 1 / -1; display: flex; justify-content: space-between; position: relative; z-index: 3; }
-.hero__tag { border-bottom: 1px solid currentColor; padding-bottom: 2px; align-self: start; }
-.hero__tag-right { text-align: right; }
 
 .hero__title {
   grid-column: 1 / -1;
@@ -544,9 +544,6 @@ figure img, .ph {
 .footer__nav a { opacity: .75; transition: opacity .3s; }
 .footer__nav a:hover { opacity: 1; }
 .footer__top { background: var(--paper); color: var(--ink); padding: 2px 6px; opacity: 1 !important; }
-.footer__base { padding-block: 20px; color: var(--muted); }
-.footer__base .label:first-child { grid-column: 1 / 7; }
-.footer__base .label:last-child { grid-column: 7 / 13; justify-self: end; }
 
 /* =====================================================================
    Scroll animations (enabled by JS adding .js to <html>)
@@ -624,7 +621,5 @@ figure img, .ph {
   :root { --gutter: 16px; }
   .q { padding-left: 1.1em; }
   .credits li { grid-template-columns: 1fr; gap: 4px; }
-  .footer__base .label:first-child, .footer__base .label:last-child { grid-column: 1 / 13; justify-self: start; }
-  .footer__base { row-gap: 6px; }
 }
 

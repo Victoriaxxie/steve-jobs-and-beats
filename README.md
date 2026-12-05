@@ -1,6 +1,6 @@
-# From Beat to Byte
+# Think Different
 
-**Steve Jobs and the Beat Generation**: a single-page editorial website for a university English final project.
+**Steve Jobs and the Beat Generation**: a single-page editorial website.
 
 Plain HTML, CSS and vanilla JavaScript. No build step and no dependencies.
 
@@ -47,9 +47,8 @@ assets/img/           images
 - **Headline line breaks:** use `<br>` inside any element marked `data-split`. Each line animates in separately.
 - **Colours, fonts and spacing:** change the variables in `:root` at the top of `style.css`.
 
-## Before submitting
+## Before publishing
 
-- Replace `[Your name]` in the hero and footer.
 - Add page numbers to the in-text citations (search for `quoted in Isaacson`).
 - Check the Works Cited editions and publishers against your copies.
 
